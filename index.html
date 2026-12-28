@@ -31,59 +31,88 @@
       background: radial-gradient(circle at top right, var(--accent-glow), transparent 45%), var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 108px;
+      padding-bottom: 118px;
       line-height: 1.45;
+      transition: background-color 0.2s ease;
     }
-    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+    body.flash-alert {
+      animation: timerFlash 0.6s ease 3;
+    }
+    @keyframes timerFlash {
+      0%, 100% { box-shadow: inset 0 0 0 0 transparent; }
+      50% { box-shadow: inset 0 0 0 12px var(--accent); }
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
     header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px;
+      gap: 10px; margin-bottom: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .logo-aw {
-      width: 46px; height: 46px; border-radius: 14px;
+      width: 44px; height: 44px; border-radius: 13px;
       background: linear-gradient(135deg, #0f172a, #1e293b);
       border: 2px solid var(--accent);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 18px var(--accent-glow);
+      box-shadow: 0 0 16px var(--accent-glow);
       flex-shrink: 0;
     }
-    .logo-aw svg { width: 34px; height: 34px; }
-    h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .subtitle { font-size: 0.78rem; color: var(--muted); }
+    .logo-aw svg { width: 32px; height: 32px; }
+    h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { font-size: 0.72rem; color: var(--muted); }
+    .header-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .duration-pill {
-      font-size: 0.75rem; font-weight: 700;
-      padding: 6px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
       background: var(--surface-2); border: 1px solid var(--accent);
       color: var(--accent); white-space: nowrap;
+    }
+    .stopwatch {
+      font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 3px 8px; border-radius: 999px; cursor: pointer;
+    }
+
+    /* Quick Toolbar */
+    .quick-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .q-btn {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 6px 10px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: #cbd5e1; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .q-btn.active {
+      border-color: var(--accent); color: var(--accent); background: var(--accent-glow);
     }
 
     /* Tabs */
     .tabs {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-      margin-bottom: 16px; position: sticky; top: 8px; z-index: 20;
-      background: rgba(7, 13, 25, 0.9); backdrop-filter: blur(10px);
-      padding: 6px; border-radius: 16px; border: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
+      margin-bottom: 14px; position: sticky; top: 6px; z-index: 20;
+      background: rgba(7, 13, 25, 0.92); backdrop-filter: blur(10px);
+      padding: 5px; border-radius: 15px; border: 1px solid var(--border);
     }
     .tab {
-      border: none; border-radius: 11px; padding: 9px 4px;
+      border: none; border-radius: 10px; padding: 9px 2px;
       background: transparent; color: var(--muted);
-      font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
       transition: all 0.2s ease;
     }
     .tab.active {
       background: var(--accent); color: #050a14;
-      box-shadow: 0 0 14px var(--accent-glow);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     /* Progress Bar */
     .progress-wrap {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+      border-radius: 15px; padding: 11px 13px; margin-bottom: 12px;
     }
     .progress-top {
-      display: flex; justify-content: space-between; font-size: 0.82rem;
-      margin-bottom: 8px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; margin-bottom: 7px; font-weight: 600; gap: 8px;
     }
     .progress-bar {
       height: 8px; background: #0a1222; border-radius: 999px; overflow: hidden;
@@ -92,186 +121,239 @@
       height: 100%; width: 0%; background: var(--accent);
       transition: width 0.25s ease; border-radius: 999px;
     }
+    .day-actions {
+      display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap;
+    }
 
     /* Cards */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 14px; margin-bottom: 14px;
+      border-radius: 17px; padding: 13px; margin-bottom: 13px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     .card-header {
       display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 10px; margin-bottom: 10px;
+      gap: 10px; margin-bottom: 8px;
     }
-    .ex-title { font-size: 1rem; font-weight: 800; color: #fff; }
-    .ex-brand { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .ex-title { font-size: 0.98rem; font-weight: 800; color: #fff; }
+    .ex-brand { font-size: 0.72rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
     .ex-meta {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px;
     }
     .badge {
-      font-size: 0.72rem; font-weight: 700; padding: 4px 8px;
-      border-radius: 8px; background: var(--surface-2);
+      font-size: 0.7rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 7px; background: var(--surface-2);
       border: 1px solid var(--border); color: var(--text);
     }
     .badge.accent {
       border-color: var(--accent); color: var(--accent);
       background: var(--accent-glow);
     }
+    .badge.ok {
+      border-color: rgba(34, 197, 94, 0.45); color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .badge.warn {
+      border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+    }
 
-    /* Anatomical Body Map Box (like user reference image) */
+    /* Anatomical Body Map */
     .visual-box {
       background: #081020; border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-bottom: 12px;
-      display: flex; flex-direction: column; gap: 10px;
+      border-radius: 13px; padding: 11px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 9px;
     }
     .anatomy-panel {
-      display: grid; grid-template-columns: 1fr auto; gap: 12px;
+      display: grid; grid-template-columns: 1fr auto; gap: 10px;
       align-items: center;
     }
-    .anatomy-legend {
-      display: flex; flex-direction: column; gap: 5px;
-    }
+    .anatomy-legend { display: flex; flex-direction: column; gap: 4px; }
     .anatomy-title {
-      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em;
       color: #cbd5e1; text-transform: uppercase; margin-bottom: 2px;
     }
     .legend-item {
-      display: flex; align-items: center; gap: 7px;
-      font-size: 0.8rem; color: #f1f5f9; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; color: #f1f5f9; font-weight: 600;
     }
-    .swatch {
-      width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0;
-    }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
     .swatch.pri { background: var(--m-pri); box-shadow: 0 0 8px rgba(239,68,68,0.45); }
     .swatch.sec { background: var(--m-sec); box-shadow: 0 0 8px rgba(245,158,11,0.4); }
-
     .body-svgs {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 6px;
       background: #0d1629; border: 1px solid #1e2e4a;
-      border-radius: 12px; padding: 6px 8px;
+      border-radius: 11px; padding: 5px 7px;
     }
-    .body-col {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-    }
+    .body-col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .body-col span {
-      font-size: 0.56rem; font-weight: 700; color: var(--muted);
+      font-size: 0.54rem; font-weight: 700; color: var(--muted);
       text-transform: uppercase; letter-spacing: 0.04em;
     }
-    .body-svg {
-      width: 58px; height: 116px; display: block;
-    }
-    .m-part { fill: var(--m-base); stroke: #081020; stroke-width: 1.2; transition: fill 0.2s; }
+    .body-svg { width: 52px; height: 104px; display: block; }
+    .m-part { fill: var(--m-base); stroke: #081020; stroke-width: 1.2; }
     .m-part.pri { fill: var(--m-pri); }
     .m-part.sec { fill: var(--m-sec); }
 
-    .visual-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    }
+    .visual-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .v-link {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none; font-size: 0.76rem; font-weight: 700;
-      padding: 8px 10px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none; font-size: 0.74rem; font-weight: 700;
+      padding: 7px 9px; border-radius: 9px;
       background: var(--surface-2); border: 1px solid var(--border);
-      color: #e2e8f0; transition: border-color 0.15s ease;
+      color: #e2e8f0;
     }
     .v-link:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Alternatives chip bar */
     .alt-box {
       background: rgba(59, 130, 246, 0.07);
       border: 1px dashed rgba(148, 163, 184, 0.35);
-      border-radius: 10px; padding: 8px 10px;
-      font-size: 0.76rem; color: #cbd5e1;
-      margin-bottom: 10px;
+      border-radius: 9px; padding: 7px 9px;
+      font-size: 0.75rem; color: #cbd5e1;
+      margin-bottom: 9px;
     }
     .alt-box strong { color: #f8fafc; }
 
-    /* Details Accordion */
+    /* Compact mode hides heavy visuals */
+    body.compact-mode .visual-box,
+    body.compact-mode details,
+    body.compact-mode .alt-box { display: none; }
+
+    /* Setup note input */
+    .note-row {
+      display: flex; align-items: center; gap: 7px; margin-bottom: 10px;
+    }
+    .note-row input {
+      flex: 1; background: #081020; border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 9px; color: #e2e8f0; font-size: 0.76rem; outline: none;
+    }
+    .note-row input::placeholder { color: #64748b; }
+
     details {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 9px 12px; margin-bottom: 12px;
-      font-size: 0.83rem;
+      border-radius: 11px; padding: 8px 11px; margin-bottom: 10px;
+      font-size: 0.8rem;
     }
     summary {
       font-weight: 700; cursor: pointer; color: var(--accent);
       list-style: none; display: flex; justify-content: space-between; align-items: center;
     }
     summary::-webkit-details-marker { display: none; }
-    .detail-list { margin-top: 8px; display: grid; gap: 6px; color: #cbd5e1; }
+    .detail-list { margin-top: 7px; display: grid; gap: 5px; color: #cbd5e1; }
     .detail-list strong { color: #fff; }
 
-    /* Controls: Weight & Sets */
+    /* Controls */
     .controls {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
     }
+    .weight-wrap { display: flex; flex-direction: column; gap: 3px; }
     .weight-box {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 7px;
       background: #081020; border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 12px;
+      padding: 5px 9px; border-radius: 11px;
     }
-    .weight-box label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .weight-box label { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
     .weight-box input {
-      width: 82px; background: transparent; border: none;
-      color: #fff; font-weight: 700; font-size: 0.9rem; outline: none;
+      width: 78px; background: transparent; border: none;
+      color: #fff; font-weight: 700; font-size: 0.88rem; outline: none;
       text-align: center;
     }
+    .pr-line { font-size: 0.68rem; color: var(--muted); padding-left: 4px; }
+    .pr-line strong { color: #86efac; }
     .w-btn {
       width: 28px; height: 28px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--surface-2);
       color: var(--accent); font-weight: 900; font-size: 1rem;
-      line-height: 1; display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; user-select: none; transition: all 0.12s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none;
     }
-    .w-btn:active {
-      background: var(--accent); color: #050a14; transform: scale(0.92);
-    }
-    .sets-row { display: flex; gap: 8px; }
+    .w-btn:active { background: var(--accent); color: #050a14; transform: scale(0.92); }
+    .sets-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .set-btn {
-      width: 42px; height: 38px; border-radius: 11px;
+      width: 40px; height: 36px; border-radius: 10px;
       border: 1.5px solid var(--border); background: #081020;
-      color: var(--muted); font-weight: 800; font-size: 0.82rem;
-      cursor: pointer; transition: all 0.15s ease;
+      color: var(--muted); font-weight: 800; font-size: 0.8rem;
+      cursor: pointer;
     }
     .set-btn.done {
       background: var(--ok); border-color: var(--ok);
-      color: #05140a; box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+      color: #05140a; box-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+    }
+
+    /* Random Generator Form */
+    .form-grid { display: grid; gap: 10px; }
+    .field-label { font-size: 0.74rem; font-weight: 800; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; display: block; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 6px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: #081020; border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: var(--accent); color: #050a14; border-color: var(--accent);
+    }
+    .btn-primary {
+      width: 100%; padding: 11px; border-radius: 12px; border: none;
+      background: var(--accent); color: #050a14; font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; box-shadow: 0 0 16px var(--accent-glow);
+    }
+    .btn-secondary {
+      width: 100%; padding: 10px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: #e2e8f0; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-danger {
+      width: 100%; padding: 11px; border-radius: 12px;
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.14); color: #fda4af;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer; margin-top: 8px;
+    }
+    textarea.backup-box {
+      width: 100%; min-height: 76px; background: #081020; border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px; color: #cbd5e1; font-size: 0.72rem; margin: 8px 0;
+    }
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: #081020;
+      border: 1px solid var(--border); margin-top: 6px; font-size: 0.76rem;
     }
 
     /* Info Tab */
-    .info-card h3 { font-size: 1rem; color: var(--accent); margin-bottom: 8px; }
-    .info-card p, .info-card li { font-size: 0.86rem; color: #cbd5e1; margin-bottom: 6px; }
+    .info-card h3 { font-size: 0.98rem; color: var(--accent); margin-bottom: 8px; }
+    .info-card p, .info-card li { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
     .info-card ul { padding-left: 18px; }
-    .btn-danger {
-      width: 100%; padding: 12px; border-radius: 12px;
-      border: 1px solid rgba(244, 63, 94, 0.5);
-      background: rgba(244, 63, 94, 0.14); color: #fda4af;
-      font-weight: 800; font-size: 0.88rem; cursor: pointer; margin-top: 8px;
-    }
 
     /* Floating Rest Timer */
     .timer-bar {
-      position: fixed; left: 12px; right: 12px; bottom: 12px;
-      max-width: 656px; margin: 0 auto;
-      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
-      border: 1px solid var(--accent); border-radius: 18px;
-      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); z-index: 50;
+      position: fixed; left: 10px; right: 10px; bottom: 10px;
+      max-width: 660px; margin: 0 auto;
+      background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(12px);
+      border: 1px solid var(--accent); border-radius: 17px;
+      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); z-index: 50;
     }
     .timer-display {
-      font-size: 1.45rem; font-weight: 900; font-variant-numeric: tabular-nums;
-      color: var(--accent); min-width: 64px;
+      font-size: 1.38rem; font-weight: 900; font-variant-numeric: tabular-nums;
+      color: var(--accent); min-width: 58px;
     }
-    .timer-btns { display: flex; gap: 8px; }
+    .timer-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .t-btn {
-      border: none; border-radius: 10px; padding: 9px 13px;
-      font-weight: 800; font-size: 0.8rem; cursor: pointer;
-      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px;
+      font-weight: 800; font-size: 0.76rem; cursor: pointer;
+      background: var(--surface-2); color: #fff;
     }
     .t-btn.primary { background: var(--accent); color: #050a14; border-color: var(--accent); }
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid var(--accent); color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 99; display: none;
+    }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast"></div>
   <div class="container">
     <header>
       <div class="brand">
@@ -286,11 +368,20 @@
         </div>
         <div>
           <h1>AerdnaWorkout</h1>
-          <div class="subtitle">GreenTheory • Mappe Anatomiche & Alternative • Panatta / Matrix / Diamond</div>
+          <div class="subtitle">GreenTheory • Mappe, Timer, Backup & Random Pro</div>
         </div>
       </div>
-      <div class="duration-pill" id="duration-pill">~50-55 min</div>
+      <div class="header-actions">
+        <div class="duration-pill" id="duration-pill">~50-55 min</div>
+        <button class="stopwatch" id="stopwatch-btn" onclick="toggleStopwatch()" title="Avvia/Metti in pausa durata seduta">⏱ <span id="sw-display">00:00</span></button>
+      </div>
     </header>
+
+    <div class="quick-bar">
+      <button class="q-btn" id="btn-compact" onclick="toggleCompact()">📱 Compatta</button>
+      <button class="q-btn" id="btn-wakelock" onclick="toggleWakeLock()">☀️ Schermo attivo</button>
+      <button class="q-btn" id="btn-notif" onclick="requestNotifPermission()">🔔 Notifiche Watch</button>
+    </div>
 
     <nav class="tabs" id="tabs"></nav>
 
@@ -300,6 +391,11 @@
         <span id="progress-text">0 / 16 serie</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="day-actions">
+        <button class="q-btn" onclick="copyCurrentWorkout()">📋 Copia scheda</button>
+        <button class="q-btn" onclick="resetCurrentDayChecks()">↺ Nuova seduta</button>
+        <button class="q-btn" onclick="resetStopwatch()">⏱ Azzera cronometro</button>
+      </div>
     </div>
 
     <main id="content"></main>
@@ -307,12 +403,14 @@
 
   <div class="timer-bar">
     <div>
-      <div style="font-size:0.68rem; color:var(--muted); font-weight:700; text-transform:uppercase;">Recupero</div>
+      <div style="font-size:0.65rem; color:var(--muted); font-weight:700; text-transform:uppercase;">Recupero</div>
       <div class="timer-display" id="timer-display">00:00</div>
     </div>
     <div class="timer-btns">
       <button class="t-btn primary" onclick="startTimer(45)">45s</button>
       <button class="t-btn primary" onclick="startTimer(60)">60s</button>
+      <button class="t-btn" onclick="adjustTimer(-15)">−15</button>
+      <button class="t-btn" onclick="adjustTimer(15)">+15</button>
       <button class="t-btn" onclick="stopTimer()">Stop</button>
     </div>
   </div>
@@ -335,43 +433,39 @@
     mLink.href = URL.createObjectURL(mBlob);
     document.head.appendChild(mLink);
 
-    // Build crisp Front + Back anatomical SVG highlighting Primary (red) and Secondary (orange/amber)
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
     function renderBodyMap(priZones, secZones) {
-      const cls = (z) => priZones.includes(z) ? "m-part pri" : (secZones.includes(z) ? "m-part sec" : "m-part");
+      const cls = (z) => (priZones || []).includes(z) ? "m-part pri" : ((secZones || []).includes(z) ? "m-part sec" : "m-part");
       return `
         <div class="body-svgs" aria-label="Mappa muscoli coinvolti">
           <div class="body-col">
             <svg class="body-svg" viewBox="0 0 100 210">
-              <!-- Head & Neck -->
               <ellipse cx="50" cy="17" rx="10" ry="12" fill="#475569"/>
               <rect x="44" y="28" width="12" height="8" rx="3" fill="#475569"/>
-              <!-- Front Shoulders (Delts) -->
               <path class="${cls('delts_f')}" d="M32,37 C22,38 18,45 18,54 L26,57 L34,42 Z"/>
               <path class="${cls('delts_f')}" d="M68,37 C78,38 82,45 82,54 L74,57 L66,42 Z"/>
-              <!-- Chest (Pecs) -->
               <path class="${cls('chest')}" d="M33,38 L49,40 L49,61 C41,62 33,59 31,52 Z"/>
               <path class="${cls('chest')}" d="M67,38 L51,40 L51,61 C59,62 67,59 69,52 Z"/>
-              <!-- Abs -->
               <rect class="${cls('abs')}" x="40" y="63" width="20" height="34" rx="5"/>
-              <!-- Obliques -->
               <path class="${cls('obliques')}" d="M33,59 L40,63 L40,96 L35,92 Z"/>
               <path class="${cls('obliques')}" d="M67,59 L60,63 L60,96 L65,92 Z"/>
-              <!-- Biceps -->
               <path class="${cls('biceps')}" d="M18,55 L26,58 L23,86 L15,83 Z"/>
               <path class="${cls('biceps')}" d="M82,55 L74,58 L77,86 L85,83 Z"/>
-              <!-- Forearms -->
               <path class="${cls('forearms')}" d="M15,85 L22,87 L17,114 L11,111 Z"/>
               <path class="${cls('forearms')}" d="M85,85 L78,87 L83,114 L89,111 Z"/>
-              <!-- Quads -->
               <path class="${cls('quads')}" d="M34,99 L49,101 L47,145 L33,142 Z"/>
               <path class="${cls('quads')}" d="M66,99 L51,101 L53,145 L67,142 Z"/>
-              <!-- Adductors (inner thigh) -->
               <path class="${cls('adductors')}" d="M45,103 L50,104 L49,138 L44,136 Z"/>
               <path class="${cls('adductors')}" d="M55,103 L50,104 L51,138 L56,136 Z"/>
-              <!-- Abductors (outer hip/thigh) -->
               <path class="${cls('abductors')}" d="M30,96 L35,100 L33,128 L29,124 Z"/>
               <path class="${cls('abductors')}" d="M70,96 L65,100 L67,128 L71,124 Z"/>
-              <!-- Calves Front/Shin -->
               <path class="${cls('calves')}" d="M35,148 L45,148 L43,189 L35,187 Z"/>
               <path class="${cls('calves')}" d="M65,148 L55,148 L57,189 L65,187 Z"/>
             </svg>
@@ -379,30 +473,21 @@
           </div>
           <div class="body-col">
             <svg class="body-svg" viewBox="0 0 100 210">
-              <!-- Head & Neck -->
               <ellipse cx="50" cy="17" rx="10" ry="12" fill="#475569"/>
               <rect x="44" y="28" width="12" height="8" rx="3" fill="#475569"/>
-              <!-- Traps -->
               <path class="${cls('traps')}" d="M43,32 L57,32 L66,44 L50,58 L34,44 Z"/>
-              <!-- Rear Delts -->
               <path class="${cls('delts_b')}" d="M32,37 C22,38 18,45 18,54 L27,57 L34,43 Z"/>
               <path class="${cls('delts_b')}" d="M68,37 C78,38 82,45 82,54 L73,57 L66,43 Z"/>
-              <!-- Lats (Gran Dorsale) -->
               <path class="${cls('lats')}" d="M33,46 L49,58 L47,87 L34,78 Z"/>
               <path class="${cls('lats')}" d="M67,46 L51,58 L53,87 L66,78 Z"/>
-              <!-- Triceps -->
               <path class="${cls('triceps')}" d="M18,55 L26,58 L23,86 L15,83 Z"/>
               <path class="${cls('triceps')}" d="M82,55 L74,58 L77,86 L85,83 Z"/>
-              <!-- Forearms Back -->
               <path class="${cls('forearms')}" d="M15,85 L22,87 L17,114 L11,111 Z"/>
               <path class="${cls('forearms')}" d="M85,85 L78,87 L83,114 L89,111 Z"/>
-              <!-- Glutes -->
               <path class="${cls('glutes')}" d="M32,89 L49,90 L49,112 C40,113 31,108 30,98 Z"/>
               <path class="${cls('glutes')}" d="M68,89 L51,90 L51,112 C60,113 69,108 70,98 Z"/>
-              <!-- Hamstrings (Femorali) -->
               <path class="${cls('hamstrings')}" d="M33,112 L48,113 L47,146 L34,144 Z"/>
               <path class="${cls('hamstrings')}" d="M67,112 L52,113 L53,146 L66,144 Z"/>
-              <!-- Calves Back -->
               <path class="${cls('calves')}" d="M34,148 L46,148 L44,189 L35,187 Z"/>
               <path class="${cls('calves')}" d="M66,148 L54,148 L56,189 L65,187 Z"/>
             </svg>
@@ -412,6 +497,7 @@
       `;
     }
 
+    // 4 OFFICIAL DAYS
     const DATA = [
       {
         id: "lun", label: "Lun", title: "Lunedì — Full Body A (Spinta + Gambe)", accent: "#3b82f6", glow: "rgba(59,130,246,0.28)",
@@ -419,75 +505,69 @@
         exercises: [
           {
             id: "lun_cardio", name: "Tapis Roulant (Riscaldamento)", brand: "Cardio Iniziale",
-            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa",
+            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa", rir: "-", tempo: "-", impact: "Basso",
             primary: ["Cuore & Fiato", "Gambe"], secondary: ["Core"],
             priZones: ["quads", "calves", "glutes"], secZones: ["abs", "hamstrings"],
             alts: "Cyclette, Ellittica o Vogatore (10 min leggeri).",
-            query: "tapis roulant camminata veloce corsa leggera riscaldamento",
-            setup: "Pendenza 1%-2% per proteggere le articolazioni e simulare l'appoggio naturale.",
-            exec: "Primi 4 minuti di camminata veloce (5.5–6 km/h), poi 6 minuti di corsetta leggera (7.5–8.5 km/h).",
-            breath: "Respirazione fluida e ritmica.",
-            avoid: "Non partire subito forte: serve ad alzare temperatura e mobilità."
-          },
-          {
-            id: "lun_chest", name: "Converging Chest Press", brand: "Panatta / Matrix (Free Weight)",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "41 kg",
-            primary: ["Pettorale Medio"], secondary: ["Tricipiti", "Deltoide Ant."],
-            priZones: ["chest"], secZones: ["triceps", "delts_f"],
-            alts: "Chest Press orizzontale standard, Distensioni manubri su panca piana o Piegamenti.",
-            query: "Panatta Converging Chest Press machine",
-            setup: "Sedile regolato in modo che le maniglie siano all'altezza del centro del petto.",
-            exec: "Spingi seguendo la traiettoria convergente verso il centro. Ferma 1 secondo in chiusura e torna lento (2-3 sec).",
-            breath: "Espira in spinta, inspira in ritorno.",
-            avoid: "Non staccare le spalle dallo schienale e non bloccare i gomiti."
-          },
-          {
-            id: "lun_row", name: "Super Rowing Circular", brand: "Panatta (Supporto Sternale)",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "17 kg",
-            primary: ["Gran Dorsale", "Romboidi"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."],
-            priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"],
-            alts: "Pulley basso ai cavi, Rematore ai cavi o Iso-Lateral Low Row.",
-            query: "Panatta Super Rowing Circular machine",
-            setup: "Altezza sedile comoda con petto ben appoggiato al cuscino frontale.",
-            exec: "Tira i gomiti indietro avvicinando bene le scapole, spremi il dorso per 1 secondo e rilascia controllando.",
-            breath: "Espira mentre tiri, inspira mentre distendi.",
-            avoid: "Non dare strattoni col collo né ruotare le spalle in avanti."
+            query: "tapis roulant riscaldamento",
+            setup: "Pendenza 1%-2% per proteggere le articolazioni.",
+            exec: "4 min camminata veloce (5.5–6 km/h) + 6 min corsetta leggera (7.5–8.5 km/h).",
+            breath: "Respirazione fluida.", avoid: "Non appoggiarti ai maniglioni."
           },
           {
             id: "lun_press", name: "Leg Press 45° / Pendulum Squat", brand: "Panatta / Matrix (Dischi)",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "81 kg",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "81 kg", rir: "RIR 1-2", tempo: "3-1-1", impact: "Schiena OK",
             primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali", "Adduttori"],
             priZones: ["quads", "glutes"], secZones: ["hamstrings", "adductors"],
-            alts: "Leg Press Orizzontale, Hack Squat o Squat con manubrio (Goblet Squat).",
+            alts: "Leg Press Orizzontale, Hack Squat o Goblet Squat.",
             query: "Panatta Leg Press 45 machine",
-            setup: "Piedi al centro della pedana, larghezza spalle, punte leggermente aperte.",
-            exec: "Spingi concentrandoti sui talloni. Scendi controllando fino a circa 90° di flessione del ginocchio.",
-            breath: "Espira spingendo, inspira scendendo.",
-            avoid: "Mai iper-estendere (bloccare) le ginocchia in cima."
+            setup: "Piedi al centro della pedana, larghezza spalle, schiena ben aderente.",
+            exec: "Spingi dai talloni. Scendi controllando fino a ~90° di flessione.",
+            breath: "Espira spingendo.", avoid: "Mai bloccare le ginocchia in cima."
+          },
+          {
+            id: "lun_chest", name: "Converging Chest Press", brand: "Panatta / Matrix (Free Weight)",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "41 kg", rir: "RIR 1-2", tempo: "3-1-1", impact: "Schiena OK",
+            primary: ["Pettorale Medio"], secondary: ["Tricipiti", "Deltoide Ant."],
+            priZones: ["chest"], secZones: ["triceps", "delts_f"],
+            alts: "Chest Press standard, Distensioni manubri panca piana o Piegamenti.",
+            query: "Panatta Converging Chest Press machine",
+            setup: "Maniglie all'altezza del centro del petto.",
+            exec: "Spingi in convergenza verso il centro, 1s pausa, ritorno lento.",
+            breath: "Espira in spinta.", avoid: "Non staccare le spalle dallo schienale."
+          },
+          {
+            id: "lun_row", name: "Super Rowing Circular", brand: "Panatta (Supporto Sternale)",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "17 kg", rir: "RIR 1-2", tempo: "2-1-2", impact: "Schiena OK",
+            primary: ["Gran Dorsale", "Romboidi"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."],
+            priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"],
+            alts: "Pulley basso, Super Power Row o Iso-Lateral Low Row.",
+            query: "Panatta Super Rowing Circular machine",
+            setup: "Petto appoggiato al cuscino frontale.",
+            exec: "Tira i gomiti indietro stringendo le scapole per 1 secondo.",
+            breath: "Espira tirando.", avoid: "Niente strattoni col collo."
           },
           {
             id: "lun_sh", name: "Shoulder Press Convergente", brand: "Panatta / Matrix",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "27 kg",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "27 kg", rir: "RIR 1-2", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Deltoidi Ant./Lat."], secondary: ["Tricipiti", "Trapezio"],
             priZones: ["delts_f", "delts_b"], secZones: ["triceps", "traps"],
-            alts: "Lento avanti con manubri da seduto o Shoulder Press ai cavi.",
+            alts: "Lento avanti manubri da seduto o Arnold Press.",
             query: "Panatta Shoulder Press machine",
-            setup: "Sedile in modo che le maniglie partano all'altezza di orecchie/spalle.",
-            exec: "Spingi verso l'alto con traiettoria fluida fermandoti un attimo prima del blocco articolare.",
-            breath: "Espira salendo, inspira scendendo.",
-            avoid: "Non incassare il collo tra le spalle."
+            setup: "Maniglie ad altezza orecchie/spalle.",
+            exec: "Spingi verso l'alto fermandoti poco prima del blocco gomiti.",
+            breath: "Espira salendo.", avoid: "Non incassare il collo."
           },
           {
             id: "lun_abs", name: "Total Abdominal Machine", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Retto Addominale"], secondary: ["Obliqui"],
             priZones: ["abs"], secZones: ["obliques"],
-            alts: "Abdominal Crunch Machine, Crunch ai cavi alti o Plank 3×45\".",
+            alts: "Crunch Machine, Crunch ai cavi o Ab Coaster.",
             query: "Panatta Total Abdominal machine",
-            setup: "Blocca bene i rulli su petto/spalle e caviglie.",
-            exec: "Chiuditi simultaneamente tirando giù il petto e su le gambe. Stringi l'addome 1 secondo e torna piano.",
-            breath: "Espira forte in chiusura.",
-            avoid: "Non usare slancio di braccia o collo."
+            setup: "Blocca petto/spalle e caviglie.",
+            exec: "Chiudi busto e gambe insieme, spremi 1 secondo, torna lento.",
+            breath: "Espira chiudendo.", avoid: "Niente slancio."
           }
         ]
       },
@@ -497,69 +577,66 @@
         exercises: [
           {
             id: "mer_cardio", name: "Tapis Roulant (Riscaldamento)", brand: "Cardio Iniziale",
-            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa",
+            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa", rir: "-", tempo: "-", impact: "Basso",
             primary: ["Cuore & Fiato", "Gambe"], secondary: ["Core"],
             priZones: ["quads", "calves", "glutes"], secZones: ["abs", "hamstrings"],
             alts: "Cyclette, Ellittica o Vogatore (10 min leggeri).",
-            query: "tapis roulant riscaldamento 10 minuti",
-            setup: "Pendenza 1%-2%.",
-            exec: "4 min camminata veloce + 6 min corsetta leggera per preparare il corpo.",
+            query: "tapis roulant riscaldamento",
+            setup: "Pendenza 1%-2%.", exec: "4 min camminata veloce + 6 min corsetta.",
             breath: "Regolare.", avoid: "Non appoggiarti ai maniglioni."
           },
           {
             id: "mer_lat", name: "Iso-Lateral High Row / Lat Machine", brand: "Panatta / Matrix (Presa Neutra)",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", rir: "RIR 1-2", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."],
             priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"],
-            alts: "Lat Machine classica alla sbarra, Pulley alto o Pull-down ai cavi.",
-            query: "Panatta Iso Lateral High Row Lat Machine",
-            setup: "Cuscino sulle cosce ben fermo; se usi la Iso-Lateral, regola il sedile per tirare comodamente verso i fianchi.",
-            exec: "Tira verso la parte alta del petto/fianchi a leve indipendenti per eliminare squilibri destro-sinistro.",
-            breath: "Espira in tirata, inspira risalendo.", avoid: "Non dondolare indietro con il busto."
+            alts: "Lat Machine classica, Diverging Lat Pulldown o Pulley alto.",
+            query: "Panatta Iso Lateral High Row machine",
+            setup: "Cuscino cosce fermo.", exec: "Tira verso i fianchi/petto alto a leve indipendenti.",
+            breath: "Espira tirando.", avoid: "Non dondolare indietro."
           },
           {
             id: "mer_inc", name: "Super Incline Chest Press", brand: "Panatta Free Weight",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "15 kg/lato",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "15 kg/lato", rir: "RIR 1-2", tempo: "3-1-1", impact: "Schiena OK",
             primary: ["Pettorale Alto"], secondary: ["Deltoide Ant.", "Tricipiti"],
             priZones: ["chest"], secZones: ["delts_f", "triceps"],
-            alts: "Distensioni manubri su panca inclinata 30° o Incline Chest Press standard.",
+            alts: "Distensioni manubri su inclinata 30° o Incline Press standard.",
             query: "Panatta Super Incline Chest Press machine",
-            setup: "Sedile leggermente basso per indirizzare la spinta sulla parte alta del petto.",
-            exec: "Spingi verso l'alto e leggermente in avanti, controlla bene la discesa.",
-            breath: "Espira spingendo, inspira scendendo.", avoid: "Non sollevare i glutei dal sedile."
+            setup: "Sedile leggermente basso per il petto alto.",
+            exec: "Spingi verso l'alto e controlla bene la discesa.",
+            breath: "Espira spingendo.", avoid: "Non alzare i glutei."
           },
           {
             id: "mer_lcurl", name: "Lying Leg Curl (Sdraiato)", brand: "Panatta / Matrix",
-            sets: 3, reps: "12-15", rest: 45, defaultWeight: "41 kg",
+            sets: 3, reps: "12-15", rest: 45, defaultWeight: "41 kg", rir: "RIR 1-2", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Femorali"], secondary: ["Glutei", "Polpacci"],
             priZones: ["hamstrings"], secZones: ["glutes", "calves"],
-            alts: "Seated Leg Curl (seduto) o Leg Curl in piedi singolo.",
+            alts: "Seated Leg Curl (seduto) o Standing Single Leg Curl.",
             query: "Panatta Lying Leg Curl machine",
-            setup: "Rullo appena sopra i talloni, ginocchia appena fuori dal bordo del cuscino.",
-            exec: "Fletti le gambe portando i talloni verso i glutei, pausa 1 sec e scendi lentamente.",
-            breath: "Espira in flessione.", avoid: "Non staccare il bacino dal cuscino."
+            setup: "Rullo sopra i talloni, ginocchia appena fuori dal bordo.",
+            exec: "Porta i talloni ai glutei, 1s pausa, discesa lenta.",
+            breath: "Espira flettendo.", avoid: "Non staccare il bacino."
           },
           {
             id: "mer_latr", name: "Lateral Raise Convergente", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "27 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "27 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Deltoide Laterale"], secondary: ["Trapezio"],
             priZones: ["delts_f", "delts_b"], secZones: ["traps"],
-            alts: "Alzate laterali con manubri o Alzate laterali ai cavi bassi.",
+            alts: "Alzate laterali manubri o ai cavi bassi.",
             query: "Panatta Lateral Raise machine",
-            setup: "Gomiti ben appoggiati ai cuscini laterali.",
-            exec: "Solleva i gomiti lateralmente fino all'altezza delle spalle con tensione continua.",
-            breath: "Espira salendo.", avoid: "Non alzare le spalle verso le orecchie."
+            setup: "Gomiti appoggiati ai cuscini laterali.",
+            exec: "Solleva lateralmente fino alle spalle con tensione continua.",
+            breath: "Espira salendo.", avoid: "Non alzare le spalle alle orecchie."
           },
           {
             id: "mer_abs", name: "Total Abdominal Machine", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Retto Addominale"], secondary: ["Obliqui"],
             priZones: ["abs"], secZones: ["obliques"],
-            alts: "Crunch Machine, Crunch ai cavi o Plank 3×45\".",
+            alts: "Crunch Machine, Crunch ai cavi o Ab Coaster.",
             query: "Panatta Total Abdominal machine",
-            setup: "Blocca petto/spalle e caviglie.",
-            exec: "Chiudi busto e gambe insieme, spremi 1 secondo, torna lento.",
-            breath: "Espira chiudendo.", avoid: "Evita rimbalzi sul pacco pesi."
+            setup: "Blocca petto e caviglie.", exec: "Chiudi busto e gambe insieme.",
+            breath: "Espira chiudendo.", avoid: "Evita rimbalzi."
           }
         ]
       },
@@ -569,69 +646,67 @@
         exercises: [
           {
             id: "gio_cardio", name: "Tapis Roulant (Riscaldamento)", brand: "Cardio Iniziale",
-            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa",
+            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa", rir: "-", tempo: "-", impact: "Basso",
             primary: ["Cuore & Fiato", "Gambe"], secondary: ["Core"],
             priZones: ["quads", "calves", "glutes"], secZones: ["abs", "hamstrings"],
             alts: "Cyclette, Ellittica o Vogatore (10 min leggeri).",
-            query: "tapis roulant riscaldamento 10 minuti",
-            setup: "Pendenza 1%-2%.",
-            exec: "4 min camminata veloce + 6 min corsetta leggera.",
-            breath: "Regolare.", avoid: "Non saltare il riscaldamento."
+            query: "tapis roulant riscaldamento",
+            setup: "Pendenza 1%-2%.", exec: "4 min camminata veloce + 6 min corsetta.",
+            breath: "Regolare.", avoid: "Non saltarlo."
           },
           {
-            id: "gio_pec", name: "Pec Deck / Chest Fly", brand: "Matrix / Diamond",
-            sets: 3, reps: "12-15", rest: 45, defaultWeight: "36 kg",
-            primary: ["Pettorali"], secondary: ["Deltoide Ant."],
-            priZones: ["chest"], secZones: ["delts_f"],
-            alts: "Croci ai cavi alti/medi (Cable Fly) o Croci manubri su panca piana.",
-            query: "Matrix Pec Deck Chest Fly machine",
-            setup: "Impugnature/gomiti all'altezza del petto.",
-            exec: "Chiudi le braccia davanti al petto mantenendo i gomiti leggermente flessi. Apri lento fino a lieve allungamento.",
-            breath: "Espira chiudendo.", avoid: "Non aprire troppo indietro se senti fastidio alla spalla."
-          },
-          {
-            id: "gio_lowrow", name: "Iso-Lateral Low Row", brand: "Panatta / Matrix",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg",
-            primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."],
+            id: "gio_lowrow", name: "Super Power Row (Panatta)", brand: "Panatta (Supporto Sternale)",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "34 kg", rir: "RIR 1-2", tempo: "2-1-2", impact: "Schiena OK",
+            primary: ["Gran Dorsale", "Centro Schiena"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."],
             priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"],
-            alts: "Pulley basso, Super Rowing o Rematore con manubrio su panca.",
-            query: "Panatta Iso Lateral Low Row machine",
-            setup: "Petto appoggiato al supporto, impugnatura bassa neutra.",
-            exec: "Tira indipendentemente con entrambe le braccia stringendo le scapole indietro.",
+            alts: "Iso-Lateral Low Row, T-Bar Row con supporto o Pulley basso.",
+            query: "Panatta Super Power Row machine",
+            setup: "Petto appoggiato al cuscino sternale per scaricare la zona lombare.",
+            exec: "Tira con curve piene e indipendenti (simmetria per il tennis), 1s contrazione.",
             breath: "Espira tirando.", avoid: "Non ruotare il busto."
           },
           {
+            id: "gio_pec", name: "Pec Deck / Chest Fly", brand: "Matrix / Diamond",
+            sets: 3, reps: "12-15", rest: 45, defaultWeight: "36 kg", rir: "RIR 1-2", tempo: "2-1-2", impact: "Schiena OK",
+            primary: ["Pettorali"], secondary: ["Deltoide Ant."],
+            priZones: ["chest"], secZones: ["delts_f"],
+            alts: "Cable Crossover / Croci ai cavi o manubri.",
+            query: "Matrix Pec Deck Chest Fly machine",
+            setup: "Impugnature/gomiti all'altezza del petto.",
+            exec: "Chiudi davanti al petto, apri lento fino a lieve allungamento.",
+            breath: "Espira chiudendo.", avoid: "Non forzare l'apertura."
+          },
+          {
             id: "gio_ext", name: "Leg Extension", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "36 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "36 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Quadricipiti"], secondary: [],
             priZones: ["quads"], secZones: [],
-            alts: "Sissy Squat guidato, Leg Press piedi bassi o Affondi sul posto.",
+            alts: "Leg Press piedi bassi o Bulgarian Split Squat.",
             query: "Panatta Leg Extension machine",
-            setup: "Rullo appena sopra le caviglie, ginocchio allineato al perno macchina.",
-            exec: "Estendi completamente le gambe, mantieni 1 secondo in cima e scendi controllando.",
-            breath: "Espira estendendo.", avoid: "Non slanciare le gambe."
+            setup: "Ginocchio allineato al perno, rullo sopra caviglie.",
+            exec: "Estendi completo, 1s fermo in cima, scendi lento.",
+            breath: "Espira estendendo.", avoid: "Non slanciare."
           },
           {
             id: "gio_curl", name: "Arm Curl Iso-Lateral (Panca Scott)", brand: "Panatta / Matrix",
-            sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg",
+            sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Bicipiti"], secondary: ["Avambracci"],
             priZones: ["biceps"], secZones: ["forearms"],
-            alts: "Curl ai cavi bassi o Curl alternato con manubri.",
+            alts: "Curl ai cavi bassi, Bayesian Curl o Spider Curl.",
             query: "Panatta Arm Curl machine",
-            setup: "Tricipiti ben aderenti al cuscino inclinato.",
-            exec: "Fletti i gomiti portando le maniglie verso le spalle, discesa lenta (2-3 sec).",
-            breath: "Espira flettendo.", avoid: "Non staccare i gomiti dal cuscino."
+            setup: "Tricipiti aderenti al cuscino inclinato.",
+            exec: "Fletti i gomiti e controlla bene la discesa.",
+            breath: "Espira flettendo.", avoid: "Non staccare i gomiti."
           },
           {
             id: "gio_abs", name: "Total Abdominal Machine", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Retto Addominale"], secondary: ["Obliqui"],
             priZones: ["abs"], secZones: ["obliques"],
-            alts: "Crunch Machine, Crunch ai cavi o Plank 3×45\".",
+            alts: "Crunch Machine, Crunch ai cavi o Rotary Torso.",
             query: "Panatta Total Abdominal machine",
-            setup: "Regola i cuscini per un appoggio stabile.",
-            exec: "Avvicina petto e ginocchia contemporaneamente con contrazione piena.",
-            breath: "Espira in chiusura.", avoid: "Niente strappi."
+            setup: "Appoggio stabile.", exec: "Contrazione piena di 1 secondo.",
+            breath: "Espira chiudendo.", avoid: "Niente strappi."
           }
         ]
       },
@@ -641,307 +716,690 @@
         exercises: [
           {
             id: "ven_cardio", name: "Tapis Roulant (Riscaldamento)", brand: "Cardio Iniziale",
-            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa",
+            sets: 1, reps: "10 min", rest: 0, defaultWeight: "4' camm + 6' corsa", rir: "-", tempo: "-", impact: "Basso",
             primary: ["Cuore & Fiato", "Gambe"], secondary: ["Core"],
             priZones: ["quads", "calves", "glutes"], secZones: ["abs", "hamstrings"],
             alts: "Cyclette, Ellittica o Vogatore (10 min leggeri).",
-            query: "tapis roulant riscaldamento 10 minuti",
-            setup: "Pendenza 1%-2%.",
-            exec: "4 min camminata veloce + 6 min corsetta leggera.",
-            breath: "Regolare.", avoid: "Mantieni una postura eretta."
+            query: "tapis roulant riscaldamento",
+            setup: "Pendenza 1%-2%.", exec: "4 min camminata veloce + 6 min corsetta.",
+            breath: "Regolare.", avoid: "Postura eretta."
           },
           {
-            id: "ven_hip", name: "Hip Thrust Machine", brand: "Panatta / Diamond",
-            sets: 3, reps: "12-15", rest: 60, defaultWeight: "38 kg",
+            id: "ven_hip", name: "Hip Thrust Machine / Glute Drive", brand: "Panatta / Diamond",
+            sets: 3, reps: "12-15", rest: 60, defaultWeight: "38 kg", rir: "RIR 1-2", tempo: "2-2-1", impact: "Schiena OK",
             primary: ["Glutei"], secondary: ["Femorali"],
             priZones: ["glutes"], secZones: ["hamstrings"],
-            alts: "Glute Bridge su panca con manubrio, Slanci glutei ai cavi o Glute Press.",
+            alts: "Glute Bridge manubrio, Kickback ai cavi o 45° Back Extension.",
             query: "Panatta Hip Thrust machine",
-            setup: "Cuscino sulle anche, scapole appoggiate allo schienale, piedi larghezza spalle.",
-            exec: "Spingi il bacino verso l'alto strizzando i glutei per 1-2 secondi in cima, poi scendi controllando.",
-            breath: "Espira spingendo su.", avoid: "Non inarcare il collo guardando indietro."
+            setup: "Cuscino sulle anche, scapole appoggiate.",
+            exec: "Spingi su il bacino, strizza i glutei 1-2s in cima.",
+            breath: "Espira spingendo su.", avoid: "Non inarcare il collo."
           },
           {
             id: "ven_abd", name: "Abductor Machine (Apertura)", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "54 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "54 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Esterno Coscia", "Gluteo Medio"], secondary: [],
             priZones: ["abductors", "glutes"], secZones: [],
-            alts: "Abduzione anca al cavo basso o Camminata laterale con elastico.",
+            alts: "Standing Hip Abduction o Abduzione al cavo basso.",
             query: "Matrix Abductor machine",
-            setup: "Schiena dritta, cuscini appoggiati sull'esterno delle ginocchia.",
-            exec: "Apri le gambe verso l'esterno con ritmo costante. Chiave per stabilità laterale nel tennis.",
-            breath: "Espira aprendo.", avoid: "Non lasciare sbattere i pesi in chiusura."
+            setup: "Schiena dritta, cuscini esterno ginocchia.",
+            exec: "Apri verso l'esterno con ritmo costante (stabilità tennis).",
+            breath: "Espira aprendo.", avoid: "Non sbattere i pesi."
           },
           {
             id: "ven_add", name: "Adductor Machine (Chiusura)", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "50 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "50 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Interno Coscia", "Adduttori"], secondary: [],
             priZones: ["adductors"], secZones: [],
-            alts: "Adduzione anca al cavo basso o Copenhagen Plank leggero.",
+            alts: "Adduzione anca al cavo basso o Copenhagen Plank.",
             query: "Matrix Adductor machine",
-            setup: "Cuscini sull'interno delle ginocchia, schiena aderente.",
-            exec: "Chiudi le gambe verso il centro mantenendo 1 secondo di contrazione. Utile per frenate e cambi di direzione.",
-            breath: "Espira chiudendo.", avoid: "Non esagerare con l'ampiezza se senti tensione."
+            setup: "Cuscini interno ginocchia.",
+            exec: "Chiudi verso il centro con 1s fermo (frenate/cambi direzione).",
+            breath: "Espira chiudendo.", avoid: "Non forzare l'ampiezza."
           },
           {
             id: "ven_calf", name: "Standing Calf Raise (In Piedi)", brand: "Panatta / Matrix",
-            sets: 3, reps: "15-20", rest: 45, defaultWeight: "32 kg",
+            sets: 3, reps: "15-20", rest: 45, defaultWeight: "32 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Polpacci"], secondary: [],
             priZones: ["calves"], secZones: [],
-            alts: "Calf alla Leg Press o Seated Calf Raise (da seduto).",
+            alts: "Seated Calf Raise, Donkey Calf o Calf su Leg Press.",
             query: "Panatta Standing Calf Raise machine",
-            setup: "Avampiedi sulla pedana, spalle sotto i cuscini, corpo ben dritto.",
-            exec: "Scendi fino ad allungare bene il polpaccio, poi sali il più alto possibile sulle punte e tieni 1 secondo.",
-            breath: "Espira salendo.", avoid: "Non molleggiare velocemente."
+            setup: "Avampiedi sulla pedana, spalle sotto i cuscini.",
+            exec: "Allunga bene in basso, sali alto sulle punte e tieni 1s.",
+            breath: "Espira salendo.", avoid: "Non molleggiare."
           },
           {
             id: "ven_tri", name: "Triceps Dip Machine", brand: "Panatta / Matrix",
-            sets: 3, reps: "12-15", rest: 45, defaultWeight: "27 kg",
+            sets: 3, reps: "12-15", rest: 45, defaultWeight: "27 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Tricipiti"], secondary: ["Pettorale", "Deltoide Ant."],
             priZones: ["triceps"], secZones: ["chest", "delts_f"],
-            alts: "Push Down ai cavi con corda/sbarra o French Press con manubri.",
+            alts: "Push Down ai cavi, Seated Triceps Extension o JM Press.",
             query: "Panatta Triceps Dip machine",
-            setup: "Sedile comodo, spalle basse e gomiti vicini al busto.",
-            exec: "Spingi le maniglie verso il basso controllando la fase di risalita per definire la parte posteriore del braccio.",
-            breath: "Espira spingendo giù.", avoid: "Non incassare le spalle verso le orecchie."
+            setup: "Spalle basse, gomiti vicini al busto.",
+            exec: "Spingi in basso e controlla la risalita.",
+            breath: "Espira spingendo giù.", avoid: "Non incassare le spalle."
           },
           {
             id: "ven_abs", name: "Total Abdominal Machine", brand: "Panatta / Matrix",
-            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg",
+            sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", rir: "RIR 1", tempo: "2-1-2", impact: "Schiena OK",
             primary: ["Retto Addominale"], secondary: ["Obliqui"],
             priZones: ["abs"], secZones: ["obliques"],
-            alts: "Crunch Machine, Crunch ai cavi o Plank 3×45\".",
+            alts: "Crunch Machine, Crunch ai cavi o Pallof Press.",
             query: "Panatta Total Abdominal machine",
-            setup: "Blocca petto/spalle e caviglie.",
-            exec: "Chiudi busto e gambe insieme, spremi 1 secondo, torna lento.",
+            setup: "Blocca petto e caviglie.", exec: "Contrazione piena 1s.",
             breath: "Espira chiudendo.", avoid: "Niente slancio."
           }
         ]
-      },
-      {
-        id: "info", label: "Info", title: "Info & Bilanciamento", accent: "#38bdf8", glow: "rgba(56,189,248,0.28)",
-        isInfo: true
       }
     ];
 
-    let activeDay = localStorage.getItem("aw_active_day") || "lun";
-    let weights = JSON.parse(localStorage.getItem("aw_weights") || "{}");
-    let checks = JSON.parse(localStorage.getItem("aw_checks") || "{}");
-    let timerInt = null;
-    let timeLeft = 0;
+    // ENCYCLOPEDIC RANDOM CATALOG (60+ machines/exercises)
+    const RANDOM_CATALOG = [
+      // GAMBE & GLUTEI
+      { id: "r_pend", name: "Pendulum Squat", group: "gambe", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "10-12", rest: 75, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Hack Squat, Leg Press 45°", query: "Pendulum Squat machine" },
+      { id: "r_hack", name: "Hack Squat Machine", group: "gambe", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "10-12", rest: 75, defaultWeight: "50 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: ["Glutei"], priZones: ["quads"], secZones: ["glutes"], alts: "Pendulum Squat, Leg Press 45°", query: "Hack Squat machine" },
+      { id: "r_rhack", name: "Reverse Hack Squat", group: "gambe", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Glutei", "Femorali"], secondary: ["Quadricipiti"], priZones: ["glutes", "hamstrings"], secZones: ["quads"], alts: "Hip Thrust, V-Squat", query: "Reverse Hack Squat machine" },
+      { id: "r_belt", name: "Belt Squat Machine", group: "gambe", style: "plate", brand: "Specialist", sets: 3, reps: "12-15", rest: 75, defaultWeight: "50 kg", impact: "Zero carico schiena", primary: ["Quadricipiti", "Glutei"], secondary: ["Adduttori"], priZones: ["quads", "glutes"], secZones: ["adductors"], alts: "Leg Press 45°, Pendulum Squat", query: "Belt Squat machine" },
+      { id: "r_vsquat", name: "V-Squat Machine", group: "gambe", style: "plate", brand: "Hammer / Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Hack Squat, Pendulum Squat", query: "V Squat machine" },
+      { id: "r_lp45", name: "Leg Press 45°", group: "gambe", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "80 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Horizontal Leg Press, Hack Squat", query: "Leg Press 45 machine" },
+      { id: "r_slp", name: "Single-Leg Press (Unilaterale)", group: "gambe", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "12/gamba", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Adduttori"], priZones: ["quads", "glutes"], secZones: ["adductors"], alts: "Bulgarian Split Squat guidato", query: "Single Leg Press machine" },
+      { id: "r_lpo", name: "Horizontal Leg Press", group: "gambe", style: "machine", brand: "Matrix / Technogym", sets: 3, reps: "12-15", rest: 60, defaultWeight: "65 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: ["Glutei"], priZones: ["quads"], secZones: ["glutes"], alts: "Leg Press 45°, Leg Extension", query: "Horizontal Leg Press machine" },
+      { id: "r_smithsq", name: "Smith Machine Split Squat", group: "gambe", style: "plate", brand: "Multipower", sets: 3, reps: "10-12/gamba", rest: 60, defaultWeight: "20 kg", impact: "Moderato", primary: ["Quadricipiti", "Glutei"], secondary: ["Core"], priZones: ["quads", "glutes"], secZones: ["abs"], alts: "Affondi con manubri, Single-Leg Press", query: "Smith Machine Split Squat" },
+      { id: "r_lext", name: "Leg Extension", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "36 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: [], priZones: ["quads"], secZones: [], alts: "Sissy Squat guidato", query: "Leg Extension machine" },
+      { id: "r_lycurl", name: "Lying Leg Curl (Sdraiato)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "41 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Glutei", "Polpacci"], priZones: ["hamstrings"], secZones: ["glutes", "calves"], alts: "Seated Leg Curl, GHD", query: "Lying Leg Curl machine" },
+      { id: "r_securl", name: "Seated Leg Curl (Seduto)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Polpacci"], priZones: ["hamstrings"], secZones: ["calves"], alts: "Lying Leg Curl", query: "Seated Leg Curl machine" },
+      { id: "r_stcurl", name: "Standing Single Leg Curl", group: "gambe", style: "machine", brand: "Panatta / Hammer", sets: 3, reps: "12-15/gamba", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Glutei"], priZones: ["hamstrings"], secZones: ["glutes"], alts: "Lying Leg Curl", query: "Standing Single Leg Curl machine" },
+      { id: "r_ghd", name: "Glute Ham Developer (GHD)", group: "gambe", style: "plate", brand: "Specialist", sets: 3, reps: "10-12", rest: 60, defaultWeight: "Corpo libero", impact: "Impegnativo", primary: ["Femorali", "Glutei"], secondary: ["Core"], priZones: ["hamstrings", "glutes"], secZones: ["abs"], alts: "Lying Leg Curl, 45° Back Extension", query: "Glute Ham Developer exercise" },
+      { id: "r_hip", name: "Hip Thrust / Glute Drive", group: "gambe", style: "plate", brand: "Panatta / Diamond", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Glutei"], secondary: ["Femorali"], priZones: ["glutes"], secZones: ["hamstrings"], alts: "Glute Bridge, Kickback ai cavi", query: "Glute Drive Hip Thrust machine" },
+      { id: "r_kick", name: "Glute Kickback Machine", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15/gamba", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Glutei"], secondary: ["Femorali"], priZones: ["glutes"], secZones: ["hamstrings"], alts: "Slanci glutei al cavo basso", query: "Glute Kickback machine" },
+      { id: "r_abd", name: "Abductor Machine (Apertura)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "54 kg", impact: "Schiena OK", primary: ["Esterno Coscia", "Gluteo Medio"], secondary: [], priZones: ["abductors", "glutes"], secZones: [], alts: "Abduzione cavo basso", query: "Abductor machine" },
+      { id: "r_add", name: "Adductor Machine (Chiusura)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "50 kg", impact: "Schiena OK", primary: ["Interno Coscia", "Adduttori"], secondary: [], priZones: ["adductors"], secZones: [], alts: "Adduzione cavo basso", query: "Adductor machine" },
+      { id: "r_scalf", name: "Standing Calf Raise", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15-20", rest: 45, defaultWeight: "32 kg", impact: "Schiena OK", primary: ["Polpacci"], secondary: [], priZones: ["calves"], secZones: [], alts: "Donkey Calf, Calf su Leg Press", query: "Standing Calf Raise machine" },
+      { id: "r_seatcalf", name: "Seated Calf Raise", group: "gambe", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "15-20", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Polpacci (Soleo)"], secondary: [], priZones: ["calves"], secZones: [], alts: "Standing Calf Raise", query: "Seated Calf Raise machine" },
+      { id: "r_donkey", name: "Donkey Calf Machine", group: "gambe", style: "machine", brand: "Panatta / Specialist", sets: 3, reps: "15-20", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Polpacci"], secondary: [], priZones: ["calves"], secZones: [], alts: "Standing Calf Raise", query: "Donkey Calf Raise machine" },
+      { id: "r_sled", name: "Sled Push / Prowler", group: "gambe", style: "plate", brand: "Funzionale", sets: 3, reps: "20-30 m", rest: 60, defaultWeight: "40 kg", impact: "Cardio + Gambe", primary: ["Quadricipiti", "Glutei"], secondary: ["Polpacci", "Core"], priZones: ["quads", "glutes"], secZones: ["calves", "abs"], alts: "Leg Press ad alte reps", query: "Sled Push Prowler exercise" },
 
+      // DORSO
+      { id: "r_spowrow", name: "Super Power Row", group: "dorso", style: "plate", brand: "Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "34 kg", impact: "Schiena OK", primary: ["Gran Dorsale", "Centro Schiena"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"], alts: "Iso-Lateral Low Row, T-Bar Row", query: "Panatta Super Power Row machine" },
+      { id: "r_srowc", name: "Super Rowing Circular", group: "dorso", style: "plate", brand: "Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "17 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Chest Supported Row", query: "Panatta Super Rowing Circular machine" },
+      { id: "r_highrow", name: "Iso-Lateral High Row", group: "dorso", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "delts_b"], alts: "Lat Machine, Diverging Pulldown", query: "Iso Lateral High Row machine" },
+      { id: "r_lowrow", name: "Iso-Lateral Low Row", group: "dorso", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Super Power Row, Pulley Basso", query: "Iso Lateral Low Row machine" },
+      { id: "r_tbar", name: "T-Bar Row con supporto petto", group: "dorso", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "10-12", rest: 60, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Centro Schiena", "Trapezio"], secondary: ["Gran Dorsale", "Bicipiti"], priZones: ["lats", "traps"], secZones: ["biceps", "delts_b"], alts: "Chest Supported Row", query: "Chest Supported T-Bar Row machine" },
+      { id: "r_latconv", name: "Diverging Lat Pulldown", group: "dorso", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti"], priZones: ["lats"], secZones: ["biceps"], alts: "Lat Machine classica", query: "Diverging Lat Pulldown machine" },
+      { id: "r_maggrip", name: "Mag-Grip Cable Row (Presa Neutra)", group: "dorso", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Moderato", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Pulley basso", query: "Mag Grip Seated Cable Row" },
+      { id: "r_pullover", name: "Pullover Machine", group: "dorso", style: "machine", brand: "Nautilus / Panatta", sets: 3, reps: "12-15", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Pettorali", "Tricipiti"], priZones: ["lats"], secZones: ["chest", "triceps"], alts: "Straight-Arm Pulldown", query: "Pullover Machine exercise" },
+      { id: "r_sapull", name: "Straight-Arm Cable Pulldown", group: "dorso", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "20 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Tricipiti", "Core"], priZones: ["lats"], secZones: ["triceps", "abs"], alts: "Pullover Machine", query: "Straight Arm Cable Pulldown" },
+      { id: "r_seal", name: "Seal Row / Prone Row", group: "dorso", style: "plate", brand: "Panca alta", sets: 3, reps: "12", rest: 60, defaultWeight: "14 kg/mano", impact: "Zero carico schiena", primary: ["Gran Dorsale", "Romboidi"], secondary: ["Bicipiti", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "delts_b"], alts: "Super Rowing Circular", query: "Seal Row dumbbells" },
+
+      // PETTO
+      { id: "r_ccpress", name: "Converging Chest Press", group: "petto", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "41 kg", impact: "Schiena OK", primary: ["Pettorale Medio"], secondary: ["Tricipiti", "Deltoide Ant."], priZones: ["chest"], secZones: ["triceps", "delts_f"], alts: "Chest Press standard", query: "Converging Chest Press machine" },
+      { id: "r_incpress", name: "Super Incline Chest Press", group: "petto", style: "plate", brand: "Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "15 kg/lato", impact: "Schiena OK", primary: ["Pettorale Alto"], secondary: ["Deltoide Ant.", "Tricipiti"], priZones: ["chest"], secZones: ["delts_f", "triceps"], alts: "Distensioni manubri inclinata", query: "Super Incline Chest Press machine" },
+      { id: "r_decpress", name: "Decline Chest Press (Plate Loaded)", group: "petto", style: "plate", brand: "Hammer / Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "30 kg", impact: "Schiena OK", primary: ["Pettorale Basso"], secondary: ["Tricipiti", "Deltoide Ant."], priZones: ["chest"], secZones: ["triceps", "delts_f"], alts: "Chest Dip Machine", query: "Decline Chest Press machine" },
+      { id: "r_pec", name: "Pec Deck / Butterfly", group: "petto", style: "machine", brand: "Matrix / Diamond", sets: 3, reps: "12-15", rest: 45, defaultWeight: "36 kg", impact: "Schiena OK", primary: ["Pettorali"], secondary: ["Deltoide Ant."], priZones: ["chest"], secZones: ["delts_f"], alts: "Cable Crossover", query: "Pec Deck Butterfly machine" },
+      { id: "r_ccfly", name: "Cable Crossover (Dual Pulley)", group: "petto", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "15 kg/lato", impact: "Schiena OK", primary: ["Pettorali"], secondary: ["Deltoide Ant.", "Core"], priZones: ["chest"], secZones: ["delts_f", "abs"], alts: "Pec Deck", query: "Cable Crossover chest fly" },
+      { id: "r_lthfly", name: "Low-to-High Cable Fly", group: "petto", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "10 kg/lato", impact: "Schiena OK", primary: ["Pettorale Alto"], secondary: ["Deltoide Ant."], priZones: ["chest"], secZones: ["delts_f"], alts: "Incline Press", query: "Low to High Cable Fly" },
+      { id: "r_cdip", name: "Chest Dip Machine", group: "petto", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "30 kg", impact: "Schiena OK", primary: ["Pettorale Basso"], secondary: ["Tricipiti"], priZones: ["chest"], secZones: ["triceps"], alts: "Decline Chest Press", query: "Chest Dip machine" },
+
+      // SPALLE
+      { id: "r_shpress", name: "Shoulder Press Convergente", group: "spalle", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Deltoidi Ant./Lat."], secondary: ["Tricipiti", "Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["triceps", "traps"], alts: "Lento avanti manubri", query: "Shoulder Press converging machine" },
+      { id: "r_latm", name: "Lateral Raise Machine", group: "spalle", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Deltoide Laterale"], secondary: ["Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["traps"], alts: "Alzate laterali ai cavi", query: "Lateral Raise machine" },
+      { id: "r_rpec", name: "Rear Delt / Reverse Pec Deck", group: "spalle", style: "machine", brand: "Matrix / Panatta", sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Deltoide Posteriore"], secondary: ["Trapezio", "Romboidi"], priZones: ["delts_b"], secZones: ["traps"], alts: "Face Pull ai cavi", query: "Reverse Pec Deck Rear Delt machine" },
+      { id: "r_face", name: "Face Pull ai cavi (Corda)", group: "spalle", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Deltoide Posteriore", "Trapezio"], secondary: ["Bicipiti"], priZones: ["delts_b", "traps"], secZones: ["biceps"], alts: "Reverse Pec Deck", query: "Cable Face Pull exercise" },
+      { id: "r_clat", name: "Cable Lateral Raise (Singolo)", group: "spalle", style: "cable", brand: "Cavi", sets: 3, reps: "15/lato", rest: 45, defaultWeight: "7 kg", impact: "Schiena OK", primary: ["Deltoide Laterale"], secondary: ["Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["traps"], alts: "Lateral Raise Machine", query: "Single Arm Cable Lateral Raise" },
+      { id: "r_cyraise", name: "Cable Y-Raise", group: "spalle", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "6 kg", impact: "Schiena OK", primary: ["Deltoide Lat./Post.", "Trapezio"], secondary: [], priZones: ["delts_b", "traps"], secZones: [], alts: "Alzate laterali manubri", query: "Cable Y Raise shoulder" },
+
+      // BRACCIA
+      { id: "r_preach", name: "Preacher / Scott Curl Machine", group: "braccia", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Spider Curl, Curl ai cavi", query: "Preacher Curl machine" },
+      { id: "r_spider", name: "Spider Curl Machine / Panca", group: "braccia", style: "plate", brand: "Specialist", sets: 3, reps: "12-15", rest: 45, defaultWeight: "10 kg/lato", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Preacher Curl Machine", query: "Spider Curl machine" },
+      { id: "r_bayes", name: "Bayesian Cable Curl", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "12-15/lato", rest: 45, defaultWeight: "10 kg", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Curl manubri su inclinata", query: "Bayesian Cable Curl" },
+      { id: "r_hcable", name: "Hammer Curl ai cavi (Corda)", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Bicipiti", "Avambracci"], secondary: [], priZones: ["biceps", "forearms"], secZones: [], alts: "Hammer Curl manubri", query: "Rope Hammer Curl cable" },
+      { id: "r_tdip", name: "Triceps Dip Machine", group: "braccia", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: ["Pettorale", "Deltoide Ant."], priZones: ["triceps"], secZones: ["chest", "delts_f"], alts: "Pushdown ai cavi", query: "Triceps Dip machine" },
+      { id: "r_stext", name: "Seated Triceps Extension Machine", group: "braccia", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "22 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Overhead Cable Extension", query: "Seated Triceps Extension machine" },
+      { id: "r_ohcab", name: "Overhead Cable Triceps Ext.", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Seated Triceps Extension", query: "Overhead Cable Triceps Extension" },
+      { id: "r_pushd", name: "Triceps Pushdown (Corda/Barra)", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "20 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Triceps Dip Machine", query: "Triceps Cable Pushdown" },
+
+      // CORE
+      { id: "r_tabs", name: "Total Abdominal Machine", group: "core", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Retto Addominale"], secondary: ["Obliqui"], priZones: ["abs"], secZones: ["obliques"], alts: "Ab Coaster, Crunch ai cavi", query: "Total Abdominal machine" },
+      { id: "r_abcoast", name: "Ab Coaster Machine", group: "core", style: "machine", brand: "Specialist", sets: 3, reps: "15", rest: 45, defaultWeight: "Corpo libero", impact: "Schiena OK", primary: ["Retto Addominale"], secondary: ["Obliqui"], priZones: ["abs"], secZones: ["obliques"], alts: "Total Abdominal", query: "Ab Coaster machine" },
+      { id: "r_rot", name: "Rotary Torso Machine", group: "core", style: "machine", brand: "Matrix / Technogym", sets: 3, reps: "15/lato", rest: 45, defaultWeight: "20 kg", impact: "Tennis Core", primary: ["Obliqui"], secondary: ["Retto Addominale"], priZones: ["obliques"], secZones: ["abs"], alts: "Cable Woodchopper", query: "Rotary Torso machine" },
+      { id: "r_pallof", name: "Pallof Press ai cavi", group: "core", style: "cable", brand: "Cavi", sets: 3, reps: "12/lato", rest: 45, defaultWeight: "12 kg", impact: "Zero carico schiena", primary: ["Obliqui", "Core"], secondary: [], priZones: ["abs", "obliques"], secZones: [], alts: "Rotary Torso", query: "Cable Pallof Press" },
+      { id: "r_wood", name: "Cable Woodchopper", group: "core", style: "cable", brand: "Cavi", sets: 3, reps: "12-15/lato", rest: 45, defaultWeight: "12 kg", impact: "Tennis Core", primary: ["Obliqui"], secondary: ["Deltoidi", "Core"], priZones: ["obliques", "abs"], secZones: ["delts_f"], alts: "Rotary Torso", query: "Cable Woodchopper" }
+    ];
+
+    const ALL_TABS = [
+      ...DATA.map(d => ({ id: d.id, label: d.label, accent: d.accent, glow: d.glow })),
+      { id: "random", label: "Random", accent: "#ec4899", glow: "rgba(236,72,153,0.28)" },
+      { id: "info", label: "Info", accent: "#38bdf8", glow: "rgba(56,189,248,0.28)" }
+    ];
+
+    // Persistent state
+    let activeTab = localStorage.getItem("aw_active_day") || "lun";
+    let weights = JSON.parse(localStorage.getItem("aw_weights") || "{}");
+    let prs = JSON.parse(localStorage.getItem("aw_prs") || "{}");
+    let notes = JSON.parse(localStorage.getItem("aw_notes") || "{}");
+    let checks = JSON.parse(localStorage.getItem("aw_checks") || "{}");
+    let randomCurrent = JSON.parse(localStorage.getItem("aw_random_current") || "null");
+    let randomHistory = JSON.parse(localStorage.getItem("aw_random_history") || "[]");
+    let compactMode = localStorage.getItem("aw_compact") === "1";
+
+    // Random form state
+    let rCfg = JSON.parse(localStorage.getItem("aw_rcfg") || JSON.stringify({
+      duration: 60, cardio: 10, focuses: ["full"], style: "all"
+    }));
+
+    // Stopwatch
+    let swSec = 0, swInt = null;
+    function formatMMSS(s) {
+      return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+    }
+    function toggleStopwatch() {
+      if (swInt) { clearInterval(swInt); swInt = null; }
+      else {
+        swInt = setInterval(() => {
+          swSec++;
+          document.getElementById("sw-display").textContent = formatMMSS(swSec);
+        }, 1000);
+      }
+    }
+    function resetStopwatch() {
+      clearInterval(swInt); swInt = null; swSec = 0;
+      document.getElementById("sw-display").textContent = "00:00";
+    }
+
+    // Wake Lock
+    let wakeLock = null;
+    async function toggleWakeLock() {
+      const btn = document.getElementById("btn-wakelock");
+      if (!("wakeLock" in navigator)) { showToast("Wake Lock non supportato da questo browser"); return; }
+      try {
+        if (wakeLock) {
+          await wakeLock.release(); wakeLock = null;
+          btn.classList.remove("active");
+          showToast("Schermo attivo disattivato");
+        } else {
+          wakeLock = await navigator.wakeLock.request("screen");
+          btn.classList.add("active");
+          showToast("Schermo sempre attivo durante la seduta");
+        }
+      } catch(e) { showToast("Impossibile attivare Wake Lock"); }
+    }
+
+    // Notifications (Watch ping)
+    function requestNotifPermission() {
+      if (!("Notification" in window)) { showToast("Notifiche non supportate"); return; }
+      Notification.requestPermission().then(p => {
+        if (p === "granted") {
+          document.getElementById("btn-notif").classList.add("active");
+          showToast("Notifiche recupero attive (anche per lo smartwatch)");
+        } else showToast("Permesso notifiche negato");
+      });
+    }
+
+    function toggleCompact() {
+      compactMode = !compactMode;
+      localStorage.setItem("aw_compact", compactMode ? "1" : "0");
+      document.body.classList.toggle("compact-mode", compactMode);
+      document.getElementById("btn-compact").classList.toggle("active", compactMode);
+    }
+
+    // Rest Timer
+    let timerInt = null, timeLeft = 0;
     function playBeep() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = "sine"; o.frequency.value = 880;
-        g.gain.setValueAtTime(0.15, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        g.gain.setValueAtTime(0.18, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
         o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.35);
+        o.start(); o.stop(ctx.currentTime + 0.4);
       } catch(e) {}
     }
-
-    function updateTimerUI() {
-      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-      const s = String(timeLeft % 60).padStart(2, "0");
-      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    function notifyTimerEnd() {
+      playBeep();
+      if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 250]);
+      document.body.classList.remove("flash-alert");
+      void document.body.offsetWidth;
+      document.body.classList.add("flash-alert");
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("AerdnaWorkout — Recupero finito!", {
+            body: "Torna sotto il macchinario per la prossima serie.",
+            tag: "aw-rest-timer", renotify: true, vibrate: [200, 100, 200]
+          });
+        } catch(e) {}
+      }
     }
-
+    function updateTimerUI() {
+      document.getElementById("timer-display").textContent = formatMMSS(Math.max(0, timeLeft));
+    }
     function startTimer(sec) {
       clearInterval(timerInt);
-      timeLeft = sec;
-      updateTimerUI();
+      timeLeft = sec; updateTimerUI();
       timerInt = setInterval(() => {
-        timeLeft--;
-        updateTimerUI();
-        if (timeLeft <= 0) {
-          clearInterval(timerInt);
-          playBeep();
-          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-        }
+        timeLeft--; updateTimerUI();
+        if (timeLeft <= 0) { clearInterval(timerInt); notifyTimerEnd(); }
       }, 1000);
     }
-
-    function stopTimer() {
-      clearInterval(timerInt);
-      timeLeft = 0;
-      updateTimerUI();
+    function adjustTimer(delta) {
+      if (timeLeft <= 0 && delta > 0) { startTimer(delta); return; }
+      timeLeft = Math.max(0, timeLeft + delta); updateTimerUI();
+      if (timeLeft === 0) clearInterval(timerInt);
     }
+    function stopTimer() { clearInterval(timerInt); timeLeft = 0; updateTimerUI(); }
 
-    function saveWeight(id, val) {
+    // Weight, PR, Notes
+    function extractNum(str) {
+      const m = String(str || "").match(/(\d+(?:[.,]\d+)?)/);
+      return m ? parseFloat(m[1].replace(",", ".")) : null;
+    }
+    function saveWeight(id, val, defaultVal) {
       weights[id] = val;
       localStorage.setItem("aw_weights", JSON.stringify(weights));
+      const num = extractNum(val);
+      const prevPr = prs[id] !== undefined ? prs[id] : extractNum(defaultVal);
+      if (num !== null && (prevPr === null || num > prevPr)) {
+        prs[id] = num;
+        localStorage.setItem("aw_prs", JSON.stringify(prs));
+      }
+      render();
     }
-
     function adjustWeight(id, delta, defaultVal) {
-      const input = document.getElementById("w_" + id);
       const raw = (weights[id] !== undefined ? weights[id] : defaultVal) || "";
       const match = raw.match(/(\d+(?:[.,]\d+)?)/);
       if (match) {
         const num = parseFloat(match[1].replace(",", "."));
-        let next = Math.max(0, num + delta);
-        next = Math.round(next * 10) / 10;
-        const suffix = raw.slice(match.index + match[1].length);
-        const prefix = raw.slice(0, match.index);
-        const updated = prefix + (Number.isInteger(next) ? next : next.toFixed(1)) + suffix;
-        saveWeight(id, updated);
-        if (input) input.value = updated;
+        let next = Math.max(0, Math.round((num + delta) * 10) / 10);
+        const updated = raw.slice(0, match.index) + (Number.isInteger(next) ? next : next.toFixed(1)) + raw.slice(match.index + match[1].length);
+        saveWeight(id, updated, defaultVal);
       } else {
-        const next = Math.max(0, delta);
-        const updated = next + " kg";
-        saveWeight(id, updated);
-        if (input) input.value = updated;
+        saveWeight(id, Math.max(0, delta) + " kg", defaultVal);
       }
     }
-
+    function saveNote(id, val) {
+      notes[id] = val;
+      localStorage.setItem("aw_notes", JSON.stringify(notes));
+    }
     function toggleSet(exId, idx) {
+      if (!swInt && swSec === 0) toggleStopwatch();
       const key = `${exId}_${idx}`;
       checks[key] = !checks[key];
       localStorage.setItem("aw_checks", JSON.stringify(checks));
       render();
     }
 
+    function getCurrentExerciseList() {
+      if (activeTab === "random") return randomCurrent ? randomCurrent.exercises : [];
+      const day = DATA.find(d => d.id === activeTab);
+      return day ? day.exercises : [];
+    }
+    function resetCurrentDayChecks() {
+      const list = getCurrentExerciseList();
+      if (!list.length) return;
+      if (!confirm("Azzerare tutte le spunte di questa seduta? Carichi e note resteranno salvati.")) return;
+      list.forEach(ex => { for (let i = 0; i < ex.sets; i++) delete checks[`${ex.id}_${i}`]; });
+      localStorage.setItem("aw_checks", JSON.stringify(checks));
+      render();
+    }
+    function copyCurrentWorkout() {
+      const list = getCurrentExerciseList();
+      if (!list.length) { showToast("Nessun esercizio da copiare"); return; }
+      const title = document.getElementById("day-title").textContent;
+      const lines = [`💪 ${title}`, ...list.map(ex => {
+        const w = weights[ex.id] !== undefined ? weights[ex.id] : ex.defaultWeight;
+        const n = notes[ex.id] ? ` [${notes[ex.id]}]` : "";
+        return `• ${ex.name}: ${ex.sets}x${ex.reps} — ${w}${n}`;
+      })];
+      navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("Scheda copiata negli appunti!")).catch(() => showToast("Copia non riuscita"));
+    }
+
+    // Random Generator
+    function setRCfg(key, val) {
+      rCfg[key] = val;
+      localStorage.setItem("aw_rcfg", JSON.stringify(rCfg));
+      render();
+    }
+    function toggleFocus(val) {
+      if (val === "full") rCfg.focuses = ["full"];
+      else {
+        rCfg.focuses = rCfg.focuses.filter(f => f !== "full");
+        if (rCfg.focuses.includes(val)) rCfg.focuses = rCfg.focuses.filter(f => f !== val);
+        else rCfg.focuses.push(val);
+        if (!rCfg.focuses.length) rCfg.focuses = ["full"];
+      }
+      localStorage.setItem("aw_rcfg", JSON.stringify(rCfg));
+      render();
+    }
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function generateRandomWorkout() {
+      const workMins = Math.max(15, rCfg.duration - rCfg.cardio);
+      const numMachines = Math.max(3, Math.min(9, Math.round(workMins / 8)));
+      let pool = RANDOM_CATALOG.filter(e => rCfg.style === "all" || e.style === rCfg.style);
+      if (!rCfg.focuses.includes("full")) {
+        pool = pool.filter(e => rCfg.focuses.includes(e.group));
+      }
+      if (pool.length < numMachines) {
+        pool = RANDOM_CATALOG.filter(e => rCfg.focuses.includes("full") || rCfg.focuses.includes(e.group));
+      }
+
+      let selected = [];
+      if (rCfg.focuses.includes("full")) {
+        const order = ["gambe", "petto", "dorso", "spalle", "braccia", "core", "gambe", "dorso", "petto"];
+        for (const g of order) {
+          if (selected.length >= numMachines) break;
+          const candidates = shuffle(pool.filter(e => e.group === g && !selected.some(s => s.id === e.id)));
+          if (candidates.length) selected.push(candidates[0]);
+        }
+      }
+      const leftovers = shuffle(pool.filter(e => !selected.some(s => s.id === e.id)));
+      while (selected.length < numMachines && leftovers.length) selected.push(leftovers.shift());
+
+      const finalEx = [];
+      if (rCfg.cardio > 0) {
+        finalEx.push({
+          id: "r_cardio_" + rCfg.cardio, name: `Cardio Iniziale (${rCfg.cardio} min)`, brand: "Tapis / Ellittica / Vogatore",
+          sets: 1, reps: `${rCfg.cardio} min`, rest: 0,
+          defaultWeight: rCfg.cardio === 10 ? "4' camm + 6' corsa" : `${rCfg.cardio} min progressivi`,
+          rir: "-", tempo: "-", impact: "Basso",
+          primary: ["Cuore & Fiato", "Gambe"], secondary: ["Core"],
+          priZones: ["quads", "calves", "glutes"], secZones: ["abs", "hamstrings"],
+          alts: "Cyclette, Ellittica o StairMaster.", query: "tapis roulant riscaldamento",
+          setup: "Pendenza 1-2%.", exec: "Inizia leggero e aumenta gradualmente.", breath: "Regolare.", avoid: "Non appoggiarti."
+        });
+      }
+      selected.forEach(ex => finalEx.push({
+        ...ex, rir: "RIR 1-2", tempo: "2-1-2",
+        setup: "Regola sedile e cuscini sulla tua postura naturale.",
+        exec: "Movimento fluido e controllato, 1 secondo di pausa in massima contrazione.",
+        breath: "Espira nello sforzo, inspira nel ritorno.", avoid: "Non usare slancio o compensi lombari."
+      }));
+
+      randomCurrent = {
+        date: new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+        title: `Random ${rCfg.duration}' (${rCfg.focuses.includes("full") ? "Full Body" : rCfg.focuses.join("+")})`,
+        duration: `~${rCfg.duration} min`,
+        exercises: finalEx
+      };
+      localStorage.setItem("aw_random_current", JSON.stringify(randomCurrent));
+      randomHistory = [randomCurrent, ...randomHistory.filter(h => h.title !== randomCurrent.title || h.date !== randomCurrent.date)].slice(0, 3);
+      localStorage.setItem("aw_random_history", JSON.stringify(randomHistory));
+      showToast("Scheda Random generata!");
+      render();
+    }
+    function loadRandomHistory(idx) {
+      if (!randomHistory[idx]) return;
+      randomCurrent = randomHistory[idx];
+      localStorage.setItem("aw_random_current", JSON.stringify(randomCurrent));
+      render();
+    }
+    function resetOnlyRandom() {
+      if (!confirm("Cancellare la scheda Random attuale e lo storico delle 3 sedute Random?")) return;
+      randomCurrent = null; randomHistory = [];
+      localStorage.removeItem("aw_random_current");
+      localStorage.removeItem("aw_random_history");
+      render();
+    }
+
+    // Export / Import Backup
+    function exportBackup() {
+      const data = { weights, prs, notes, checks, exportedAt: new Date().toISOString() };
+      const str = JSON.stringify(data);
+      const box = document.getElementById("backup-io");
+      if (box) box.value = str;
+      navigator.clipboard.writeText(str).catch(() => {});
+      const blob = new Blob([str], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "AerdnaWorkout_backup.json";
+      a.click();
+      showToast("Backup esportato e copiato!");
+    }
+    function importBackup() {
+      const box = document.getElementById("backup-io");
+      if (!box || !box.value.trim()) { showToast("Incolla prima il testo di backup"); return; }
+      try {
+        const d = JSON.parse(box.value.trim());
+        if (d.weights) { weights = d.weights; localStorage.setItem("aw_weights", JSON.stringify(weights)); }
+        if (d.prs) { prs = d.prs; localStorage.setItem("aw_prs", JSON.stringify(prs)); }
+        if (d.notes) { notes = d.notes; localStorage.setItem("aw_notes", JSON.stringify(notes)); }
+        if (d.checks) { checks = d.checks; localStorage.setItem("aw_checks", JSON.stringify(checks)); }
+        showToast("Backup ripristinato con successo!");
+        render();
+      } catch(e) { showToast("Formato backup non valido"); }
+    }
     function resetWeekProgress() {
-      if (confirm("Azzerare tutte le spunte della settimana? I tuoi carichi salvati resteranno invariati.")) {
-        checks = {};
-        localStorage.setItem("aw_checks", JSON.stringify(checks));
+      if (confirm("Azzerare tutte le spunte della settimana? Carichi, PR e note resteranno salvati.")) {
+        checks = {}; localStorage.setItem("aw_checks", JSON.stringify(checks));
         render();
       }
     }
 
-    function applyTheme(day) {
-      document.documentElement.style.setProperty("--accent", day.accent);
-      document.documentElement.style.setProperty("--accent-glow", day.glow);
-      document.getElementById("meta-theme-color").setAttribute("content", day.accent);
+    function renderExerciseCard(ex) {
+      const currentW = weights[ex.id] !== undefined ? weights[ex.id] : ex.defaultWeight;
+      const curNum = extractNum(currentW);
+      const baseNum = extractNum(ex.defaultWeight);
+      const prNum = prs[ex.id] !== undefined ? prs[ex.id] : baseNum;
+      const isCardio = ex.id.includes("_cardio");
+      const delta = (!isCardio && curNum !== null && baseNum !== null) ? Math.round((curNum - baseNum) * 10) / 10 : null;
+      const deltaTxt = delta !== null && delta !== 0 ? (delta > 0 ? `+${delta} kg` : `${delta} kg`) : "=";
+
+      const setButtons = Array.from({ length: ex.sets }).map((_, i) => {
+        const isDone = !!checks[`${ex.id}_${i}`];
+        return `<button class="set-btn ${isDone ? "done" : ""}" onclick="toggleSet('${ex.id}', ${i})">${ex.sets === 1 ? "✓" : "S" + (i + 1)}</button>`;
+      }).join("");
+
+      const imgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ex.query)}`;
+      const vidUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.query + " esecuzione")}`;
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="ex-title">${ex.name}</div>
+              <div class="ex-brand">${ex.brand}</div>
+            </div>
+            <span class="badge accent">${ex.sets} × ${ex.reps}</span>
+          </div>
+
+          <div class="ex-meta">
+            ${ex.rest > 0 ? `<span class="badge">Recupero: ${ex.rest}s</span>` : ""}
+            ${ex.rir && ex.rir !== "-" ? `<span class="badge warn">${ex.rir}</span>` : ""}
+            ${ex.tempo && ex.tempo !== "-" ? `<span class="badge">Tempo ${ex.tempo}</span>` : ""}
+            ${ex.impact ? `<span class="badge ok">${ex.impact}</span>` : ""}
+          </div>
+
+          <div class="visual-box">
+            <div class="anatomy-panel">
+              <div class="anatomy-legend">
+                <div class="anatomy-title">Muscoli coinvolti</div>
+                ${(ex.primary || []).map(m => `<div class="legend-item"><span class="swatch pri"></span><span>${m}</span></div>`).join("")}
+                ${(ex.secondary || []).map(m => `<div class="legend-item"><span class="swatch sec"></span><span>${m}</span></div>`).join("")}
+              </div>
+              ${renderBodyMap(ex.priZones, ex.secZones)}
+            </div>
+            <div class="visual-actions">
+              <a class="v-link" href="${imgUrl}" target="_blank" rel="noopener">📷 Foto macchinario</a>
+              <a class="v-link" href="${vidUrl}" target="_blank" rel="noopener">▶ Video esecuzione</a>
+            </div>
+          </div>
+
+          <div class="alt-box"><strong>Se occupato →</strong> ${ex.alts}</div>
+
+          <details>
+            <summary><span>Dettagli esecuzione & settaggio</span><span>▾</span></summary>
+            <div class="detail-list">
+              <div><strong>Settaggio:</strong> ${ex.setup}</div>
+              <div><strong>Esecuzione:</strong> ${ex.exec}</div>
+              <div><strong>Respirazione:</strong> ${ex.breath}</div>
+              <div><strong>Da evitare:</strong> ${ex.avoid}</div>
+            </div>
+          </details>
+
+          <div class="note-row">
+            <input type="text" placeholder="Nota regolazione (es. sedile 4, rullo 2)..." value="${(notes[ex.id] || "").replace(/"/g, '&quot;')}" onchange="saveNote('${ex.id}', this.value)" />
+          </div>
+
+          <div class="controls">
+            <div class="weight-wrap">
+              <div class="weight-box">
+                <label>CARICO</label>
+                ${isCardio ? "" : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', -1, '${ex.defaultWeight.replace(/'/g, "\\'")}')">−</button>`}
+                <input id="w_${ex.id}" type="text" value="${currentW.replace(/"/g, '&quot;')}" onchange="saveWeight('${ex.id}', this.value, '${ex.defaultWeight.replace(/'/g, "\\'")}')" />
+                ${isCardio ? "" : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', 1, '${ex.defaultWeight.replace(/'/g, "\\'")}')">+</button>`}
+              </div>
+              ${!isCardio && prNum !== null ? `<div class="pr-line">PR: <strong>${prNum} kg</strong> • vs base: ${deltaTxt}</div>` : ""}
+            </div>
+            <div class="sets-row">${setButtons}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyTheme(tabObj) {
+      document.documentElement.style.setProperty("--accent", tabObj.accent);
+      document.documentElement.style.setProperty("--accent-glow", tabObj.glow);
+      document.getElementById("meta-theme-color").setAttribute("content", tabObj.accent);
     }
 
     function render() {
-      const tabsEl = document.getElementById("tabs");
-      tabsEl.innerHTML = DATA.map(d => `
-        <button class="tab ${d.id === activeDay ? "active" : ""}" onclick="activeDay='${d.id}';localStorage.setItem('aw_active_day','${d.id}');render();">
-          ${d.label}
-        </button>
+      document.body.classList.toggle("compact-mode", compactMode);
+      document.getElementById("btn-compact").classList.toggle("active", compactMode);
+      if ("Notification" in window && Notification.permission === "granted") {
+        document.getElementById("btn-notif").classList.add("active");
+      }
+
+      document.getElementById("tabs").innerHTML = ALL_TABS.map(t => `
+        <button class="tab ${t.id === activeTab ? "active" : ""}" onclick="activeTab='${t.id}';localStorage.setItem('aw_active_day','${t.id}');render();">${t.label}</button>
       `).join("");
 
-      const day = DATA.find(d => d.id === activeDay) || DATA[0];
-      applyTheme(day);
+      const tabObj = ALL_TABS.find(t => t.id === activeTab) || ALL_TABS[0];
+      applyTheme(tabObj);
 
       const content = document.getElementById("content");
       const progWrap = document.getElementById("progress-container");
       const durPill = document.getElementById("duration-pill");
 
-      if (day.isInfo) {
+      if (activeTab === "info") {
         progWrap.style.display = "none";
         durPill.textContent = "Guida";
         content.innerHTML = `
           <div class="card info-card">
+            <h3>Backup Carichi, PR & Note</h3>
+            <p>I tuoi dati restano salvati in locale legati all'URL GitHub Pages. Usa questo backup prima di cambiare telefono o browser.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+              <button class="btn-primary" onclick="exportBackup()">⬇ Esporta / Copia</button>
+              <button class="btn-secondary" onclick="importBackup()">⬆ Importa testo</button>
+            </div>
+            <textarea id="backup-io" class="backup-box" placeholder="Il JSON esportato apparirà qui (o incolla un backup per ripristinarlo)..."></textarea>
+          </div>
+          <div class="card info-card">
             <h3>Legenda Mappe Anatomiche</h3>
-            <div style="display:flex; gap:16px; margin-bottom:10px; font-size:0.85rem;">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="swatch pri"></span><strong>Rosso</strong> = Muscolo principale</span>
+            <div style="display:flex; gap:14px; margin-bottom:8px; font-size:0.82rem; flex-wrap:wrap;">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="swatch pri"></span><strong>Rosso</strong> = Principale</span>
               <span style="display:inline-flex; align-items:center; gap:6px;"><span class="swatch sec"></span><strong>Arancione</strong> = Secondario</span>
             </div>
-            <p>Se un macchinario è occupato, guarda la voce <strong>Se occupato →</strong> nella scheda dell'esercizio per sostituirlo subito con un attrezzo che allena esattamente la stessa mappa muscolare.</p>
+            <p>Ogni scheda include <strong>Se occupato →</strong>, il campo per le <strong>note di regolazione</strong> (es. sedile/rullo), il <strong>RIR</strong> target e il <strong>Tempo</strong> consigliato.</p>
           </div>
           <div class="card info-card">
-            <h3>Bilanciamento Atletico Ottimale</h3>
-            <ul>
-              <li><strong>Gambe & Glutei (~40%):</strong> massimo dispendio calorico e spinta per il tennis.</li>
-              <li><strong>Torso (~40-45%):</strong> petto, dorso e spalle con macchine <em>convergenti e iso-laterali</em>.</li>
-              <li><strong>Braccia isolate (~10-15%):</strong> 1 bicipiti (Gio) + 1 tricipiti (Ven).</li>
-              <li><strong>Core costante:</strong> Total Abdominal Machine in tutte e 4 le sedute.</li>
-            </ul>
-          </div>
-          <div class="card info-card">
-            <h3>Salvataggio sul telefono</h3>
-            <p>Per installare l'icona <strong>AW</strong> sulla Home di Android (Chrome), apri il file da un indirizzo <strong>https://</strong> → tre puntini → <em>Aggiungi a schermata Home</em>.</p>
-            <button class="btn-danger" onclick="resetWeekProgress()">Reset progressi settimana (mantiene carichi)</button>
+            <h3>Manutenzione</h3>
+            <button class="btn-danger" onclick="resetWeekProgress()">↺ Reset progressi settimana (mantiene carichi & note)</button>
+            <button class="btn-secondary" style="margin-top:8px;" onclick="resetOnlyRandom()">🗑 Cancella solo scheda e storico Random</button>
           </div>
         `;
         return;
       }
 
+      if (activeTab === "random") {
+        const list = randomCurrent ? randomCurrent.exercises : [];
+        progWrap.style.display = list.length ? "block" : "none";
+        durPill.textContent = randomCurrent ? randomCurrent.duration : "Custom";
+        if (list.length) {
+          document.getElementById("day-title").textContent = randomCurrent.title;
+          let ts = 0, ds = 0;
+          list.forEach(ex => { for (let i = 0; i < ex.sets; i++) { ts++; if (checks[`${ex.id}_${i}`]) ds++; } });
+          const pct = ts ? Math.round((ds / ts) * 100) : 0;
+          document.getElementById("progress-text").textContent = `${ds} / ${ts} serie (${pct}%)`;
+          document.getElementById("progress-fill").style.width = `${pct}%`;
+        }
+
+        const focusOpts = [
+          ["full", "Full Body"], ["gambe", "Gambe & Glutei"], ["petto", "Petto"],
+          ["dorso", "Dorso"], ["spalle", "Spalle"], ["braccia", "Braccia"], ["core", "Core"]
+        ];
+        const styleOpts = [
+          ["all", "Misto completo"], ["machine", "Solo guidate"],
+          ["plate", "Plate Loaded / Dischi"], ["cable", "Cavi & Pulley"]
+        ];
+
+        const histHtml = randomHistory.length ? `
+          <div class="card">
+            <div class="field-label">Ultime 3 sedute Random</div>
+            ${randomHistory.map((h, i) => `
+              <div class="history-item">
+                <div><strong>${h.title}</strong><div style="color:var(--muted); font-size:0.68rem;">${h.date} • ${h.exercises.length} blocchi</div></div>
+                <button class="q-btn" onclick="loadRandomHistory(${i})">Carica</button>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
+        content.innerHTML = `
+          <div class="card">
+            <div class="form-grid">
+              <div>
+                <span class="field-label">Durata totale (min)</span>
+                <div class="chip-group">
+                  ${[30, 45, 60, 75].map(m => `<button class="chip ${rCfg.duration === m ? "selected" : ""}" onclick="setRCfg('duration', ${m})">${m} min</button>`).join("")}
+                </div>
+              </div>
+              <div>
+                <span class="field-label">Cardio iniziale</span>
+                <div class="chip-group">
+                  ${[0, 10, 15, 20].map(c => `<button class="chip ${rCfg.cardio === c ? "selected" : ""}" onclick="setRCfg('cardio', ${c})">${c === 0 ? "Nessuna" : c + " min"}</button>`).join("")}
+                </div>
+              </div>
+              <div>
+                <span class="field-label">Distretti muscolari</span>
+                <div class="chip-group">
+                  ${focusOpts.map(([k, lbl]) => `<button class="chip ${rCfg.focuses.includes(k) ? "selected" : ""}" onclick="toggleFocus('${k}')">${lbl}</button>`).join("")}
+                </div>
+              </div>
+              <div>
+                <span class="field-label">Stile macchinari</span>
+                <div class="chip-group">
+                  ${styleOpts.map(([k, lbl]) => `<button class="chip ${rCfg.style === k ? "selected" : ""}" onclick="setRCfg('style', '${k}')">${lbl}</button>`).join("")}
+                </div>
+              </div>
+              <button class="btn-primary" onclick="generateRandomWorkout()">🎲 Genera / Rigenera Seduta Random (${RANDOM_CATALOG.length} esercizi)</button>
+            </div>
+          </div>
+          ${list.map(renderExerciseCard).join("")}
+          ${histHtml}
+        `;
+        return;
+      }
+
+      const day = DATA.find(d => d.id === activeTab) || DATA[0];
       progWrap.style.display = "block";
       durPill.textContent = day.duration;
       document.getElementById("day-title").textContent = day.title;
 
       let totalSets = 0, doneSets = 0;
       day.exercises.forEach(ex => {
-        for (let i = 0; i < ex.sets; i++) {
-          totalSets++;
-          if (checks[`${ex.id}_${i}`]) doneSets++;
-        }
+        for (let i = 0; i < ex.sets; i++) { totalSets++; if (checks[`${ex.id}_${i}`]) doneSets++; }
       });
       const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
       document.getElementById("progress-text").textContent = `${doneSets} / ${totalSets} serie (${pct}%)`;
       document.getElementById("progress-fill").style.width = `${pct}%`;
 
-      content.innerHTML = day.exercises.map(ex => {
-        const currentW = weights[ex.id] !== undefined ? weights[ex.id] : ex.defaultWeight;
-        const setButtons = Array.from({ length: ex.sets }).map((_, i) => {
-          const isDone = !!checks[`${ex.id}_${i}`];
-          return `<button class="set-btn ${isDone ? "done" : ""}" onclick="toggleSet('${ex.id}', ${i})">${ex.sets === 1 ? "✓" : "S" + (i + 1)}</button>`;
-        }).join("");
-
-        const imgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ex.query)}`;
-        const vidUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.query + " esecuzione")}`;
-
-        return `
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="ex-title">${ex.name}</div>
-                <div class="ex-brand">${ex.brand}</div>
-              </div>
-              <span class="badge accent">${ex.sets} × ${ex.reps}</span>
-            </div>
-
-            <div class="ex-meta">
-              ${ex.rest > 0 ? `<span class="badge">Recupero: ${ex.rest}s</span>` : ""}
-            </div>
-
-            <div class="visual-box">
-              <div class="anatomy-panel">
-                <div class="anatomy-legend">
-                  <div class="anatomy-title">Muscoli coinvolti</div>
-                  ${ex.primary.map(m => `<div class="legend-item"><span class="swatch pri"></span><span>${m}</span></div>`).join("")}
-                  ${ex.secondary.map(m => `<div class="legend-item"><span class="swatch sec"></span><span>${m}</span></div>`).join("")}
-                </div>
-                ${renderBodyMap(ex.priZones, ex.secZones)}
-              </div>
-              <div class="visual-actions">
-                <a class="v-link" href="${imgUrl}" target="_blank" rel="noopener">📷 Foto macchinario</a>
-                <a class="v-link" href="${vidUrl}" target="_blank" rel="noopener">▶ Video esecuzione</a>
-              </div>
-            </div>
-
-            <div class="alt-box">
-              <strong>Se occupato →</strong> ${ex.alts}
-            </div>
-
-            <details>
-              <summary><span>Dettagli esecuzione & settaggio</span><span>▾</span></summary>
-              <div class="detail-list">
-                <div><strong>Settaggio:</strong> ${ex.setup}</div>
-                <div><strong>Esecuzione:</strong> ${ex.exec}</div>
-                <div><strong>Respirazione:</strong> ${ex.breath}</div>
-                <div><strong>Da evitare:</strong> ${ex.avoid}</div>
-              </div>
-            </details>
-
-            <div class="controls">
-              <div class="weight-box">
-                <label>CARICO</label>
-                ${ex.id.endsWith('_cardio') ? '' : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', -1, '${ex.defaultWeight.replace(/'/g, "\\'")}')">−</button>`}
-                <input id="w_${ex.id}" type="text" value="${currentW.replace(/"/g, '&quot;')}" onchange="saveWeight('${ex.id}', this.value)" />
-                ${ex.id.endsWith('_cardio') ? '' : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', 1, '${ex.defaultWeight.replace(/'/g, "\\'")}')">+</button>`}
-              </div>
-              <div class="sets-row">${setButtons}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      content.innerHTML = day.exercises.map(renderExerciseCard).join("");
     }
 
     render();
