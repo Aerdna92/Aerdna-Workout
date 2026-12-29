@@ -374,6 +374,207 @@
     .mp-item input { margin-top: 2px; accent-color: var(--accent); }
     .picker-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
 
+
+    .extra-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 12px; padding: 10px 12px;
+      border-radius: 14px; background: var(--surface); border: 1px dashed var(--accent);
+    }
+    .extra-bar-title { font-size: 0.78rem; font-weight: 800; color: #fff; }
+    .extra-bar-sub { font-size: 0.68rem; color: var(--muted); }
+    .extra-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .badge.extra-tag {
+      border-color: rgba(239, 68, 68, 0.6); color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+
+    .stretch-box {
+      margin-top: 12px; margin-bottom: 12px; padding: 12px;
+      border-radius: 15px; background: var(--surface);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .stretch-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .stretch-title { font-size: 0.86rem; font-weight: 800; color: #86efac; }
+    .stretch-sub { font-size: 0.72rem; color: var(--muted); }
+    .stretch-list {
+      margin-top: 10px; display: grid; gap: 8px;
+    }
+    .stretch-item {
+      background: #081020; border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 11px;
+    }
+    .stretch-item-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 3px;
+    }
+    .stretch-name { font-size: 0.82rem; font-weight: 800; color: #f8fafc; }
+    .stretch-desc { font-size: 0.74rem; color: #cbd5e1; }
+    .stretch-meta { font-size: 0.68rem; color: #86efac; font-weight: 700; margin-top: 3px; }
+
+
+    .prog-hint {
+      margin-top: 6px; font-size: 0.72rem; color: #86efac;
+      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 8px; padding: 5px 8px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .prog-hint button {
+      background: #22c55e; color: #05140a; border: none; border-radius: 6px;
+      padding: 2px 7px; font-size: 0.68rem; font-weight: 800; cursor: pointer;
+    }
+
+
+    /* v6: Active card highlight */
+    .card.is-active-ex {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 10px 28px var(--accent-glow);
+    }
+    .active-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 6px; border-radius: 999px;
+      background: var(--accent); color: #050a14; margin-bottom: 4px;
+    }
+
+    /* v6: Timer progress bar in bottom bar */
+    .timer-bar { overflow: hidden; }
+    .timer-prog-track {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+      background: rgba(255,255,255,0.08);
+    }
+    .timer-prog-fill {
+      height: 100%; width: 0%; background: var(--accent);
+      transition: width 0.25s linear, background-color 0.2s ease;
+    }
+    .timer-bar.timer-ending {
+      border-color: #ef4444;
+      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.45);
+    }
+    .timer-bar.timer-ending .timer-display { color: #ef4444; }
+    .timer-bar.timer-ending .timer-prog-fill { background: #ef4444; }
+
+    /* v6: Heat-bar summary of day muscle groups */
+    .heat-bar {
+      display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; margin-bottom: 10px; align-items: center;
+    }
+    .heat-chip {
+      font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: #081020; border: 1px solid var(--border); color: #cbd5e1;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .heat-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .heat-dot.pri { background: var(--m-pri); }
+    .heat-dot.sec { background: var(--m-sec); }
+
+    /* v6: Warmup preset & step selector */
+    .ex-tools-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 8px;
+    }
+    .warmup-pill {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 8px;
+      background: rgba(245, 158, 11, 0.12); border: 1px dashed rgba(245, 158, 11, 0.5);
+      color: #fcd34d; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .warmup-pill.done {
+      background: rgba(34, 197, 94, 0.14); border-style: solid;
+      border-color: rgba(34, 197, 94, 0.5); color: #86efac;
+    }
+    .step-selector {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #081020; border: 1px solid var(--border);
+      border-radius: 8px; padding: 2px 4px;
+    }
+    .step-selector span { font-size: 0.62rem; color: var(--muted); font-weight: 700; margin-right: 2px; }
+    .step-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.64rem; font-weight: 800; padding: 2px 5px; border-radius: 5px; cursor: pointer;
+    }
+    .step-btn.active { background: var(--accent); color: #050a14; }
+
+    /* v6: Sparkline + Last session line */
+    .spark-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 2px; flex-wrap: wrap;
+    }
+    .last-line { font-size: 0.67rem; color: #94a3b8; }
+    .last-line strong { color: #e2e8f0; }
+
+    /* v6: Larger tap targets in compact mode */
+    body.compact-mode .set-btn { width: 46px; height: 42px; font-size: 0.86rem; }
+    body.compact-mode .w-btn { width: 34px; height: 34px; font-size: 1.12rem; }
+    body.compact-mode .weight-box { gap: 10px; padding: 6px 11px; }
+
+    /* v6: End-of-workout recap card */
+    .recap-box {
+      margin-top: 12px; margin-bottom: 12px; padding: 13px;
+      border-radius: 15px; background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(22,34,56,0.95));
+      border: 1px solid var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .recap-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .recap-title { font-size: 0.9rem; font-weight: 800; color: #fff; }
+    .recap-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px;
+    }
+    .recap-stat {
+      background: #081020; border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px; text-align: center;
+    }
+    .recap-stat-val { font-size: 0.96rem; font-weight: 900; color: var(--accent); }
+    .recap-stat-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .recap-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+
+    /* v7: Session History Bar Chart (Info tab) */
+    .chart-wrap {
+      background: #081020; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-top: 8px;
+    }
+    .chart-bars {
+      display: flex; align-items: flex-end; gap: 6px; height: 110px;
+      padding-top: 14px; border-bottom: 1px solid var(--border);
+    }
+    .chart-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+    }
+    .chart-bar {
+      width: 100%; max-width: 28px; border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, var(--accent), rgba(59, 130, 246, 0.35));
+      transition: height 0.25s ease; min-height: 4px;
+    }
+    .chart-val { font-size: 0.58rem; color: #cbd5e1; font-weight: 700; white-space: nowrap; }
+    .chart-lbl { font-size: 0.58rem; color: var(--muted); font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    /* v7: Quick Swap Exercise */
+    .alt-box-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .swap-btn {
+      font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+      background: rgba(59, 130, 246, 0.14); border: 1px solid var(--accent);
+      color: var(--accent); cursor: pointer; white-space: nowrap;
+    }
+    .swap-btn:active { background: var(--accent); color: #050a14; }
+    .swap-panel {
+      margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(148,163,184,0.28);
+      display: flex; flex-wrap: wrap; gap: 5px;
+    }
+    .swap-opt {
+      font-size: 0.68rem; font-weight: 700; padding: 4px 8px; border-radius: 8px;
+      background: #081020; border: 1px solid var(--border); color: #e2e8f0; cursor: pointer;
+    }
+    .swap-opt:hover { border-color: var(--accent); color: var(--accent); }
+    .swapped-badge {
+      font-size: 0.62rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: #0f172a; border: 1px solid var(--accent); color: #fff;
@@ -411,6 +612,8 @@
       <button class="q-btn" id="btn-compact" onclick="toggleCompact()">📱 Compatta</button>
       <button class="q-btn" id="btn-wakelock" onclick="toggleWakeLock()">☀️ Schermo attivo</button>
       <button class="q-btn" id="btn-notif" onclick="requestNotifPermission()">🔔 Notifiche Watch</button>
+      <button class="q-btn" id="btn-autotimer" onclick="toggleAutoTimer()">⏲ Timer auto</button>
+      <button class="q-btn" id="btn-audiotone" onclick="toggleAudioTone()">🔊 Beep 45/60</button>
     </div>
 
     <nav class="tabs" id="tabs"></nav>
@@ -425,6 +628,7 @@
         <button class="q-btn" onclick="copyCurrentWorkout()">📋 Copia scheda</button>
         <button class="q-btn" onclick="resetCurrentDayChecks()">↺ Nuova seduta</button>
         <button class="q-btn" onclick="resetStopwatch()">⏱ Azzera cronometro</button>
+        <button class="q-btn" onclick="saveSessionLog()">💾 Salva seduta</button>
       </div>
     </div>
 
@@ -443,6 +647,7 @@
       <button class="t-btn" onclick="adjustTimer(15)">+15</button>
       <button class="t-btn" onclick="stopTimer()">Stop</button>
     </div>
+    <div class="timer-prog-track"><div class="timer-prog-fill" id="timer-prog-fill"></div></div>
   </div>
 
   <script>
@@ -897,7 +1102,7 @@
 
     const ALL_TABS = [
       ...DATA.map(d => ({ id: d.id, label: d.label, accent: d.accent, glow: d.glow })),
-      { id: "random", label: "Random", accent: "#ec4899", glow: "rgba(236,72,153,0.28)" },
+      { id: "random", label: "Random", accent: "#ef4444", glow: "rgba(239,68,68,0.28)" },
       { id: "info", label: "Info", accent: "#38bdf8", glow: "rgba(56,189,248,0.28)" }
     ];
 
@@ -909,7 +1114,182 @@
     let checks = JSON.parse(localStorage.getItem("aw_checks") || "{}");
     let randomCurrent = JSON.parse(localStorage.getItem("aw_random_current") || "null");
     let randomHistory = JSON.parse(localStorage.getItem("aw_random_history") || "[]");
+    let dayExtras = JSON.parse(localStorage.getItem("aw_day_extras") || "{}");
     let compactMode = localStorage.getItem("aw_compact") === "1";
+    let weightSteps = JSON.parse(localStorage.getItem("aw_wsteps") || "{}");
+    let warmupChecks = JSON.parse(localStorage.getItem("aw_warmups") || "{}");
+    let exSwaps = JSON.parse(localStorage.getItem("aw_swaps") || "{}");
+    let openSwapId = null;
+
+    function toggleSwapPanel(id) {
+      openSwapId = (openSwapId === id) ? null : id;
+      render();
+    }
+    function applySwap(origId, altCatalogId) {
+      if (altCatalogId === null) {
+        delete exSwaps[origId];
+        showToast("Esercizio originale ripristinato");
+      } else {
+        exSwaps[origId] = altCatalogId;
+        showToast("Esercizio sostituito!");
+      }
+      openSwapId = null;
+      localStorage.setItem("aw_swaps", JSON.stringify(exSwaps));
+      render();
+    }
+    function resolveExercise(ex) {
+      const swapId = exSwaps[ex.id];
+      if (!swapId) return ex;
+      const alt = RANDOM_CATALOG.find(c => c.id === swapId);
+      if (!alt) return ex;
+      return {
+        ...ex,
+        ...alt,
+        id: ex.id, // keep original slot id so sets/progress stay tidy
+        origName: ex.name,
+        isSwapped: true,
+        setup: "Regola sedile e cuscini sulla tua postura naturale.",
+        exec: "Movimento fluido e controllato, 1 secondo di pausa in massima contrazione.",
+        breath: "Espira nello sforzo, inspira nel ritorno.",
+        avoid: "Non usare slancio o compensi lombari."
+      };
+    }
+    function getSwapCandidates(ex) {
+      const pri = new Set(ex.priZones || []);
+      return RANDOM_CATALOG.filter(c =>
+        c.name !== ex.name &&
+        (c.priZones || []).some(z => pri.has(z))
+      ).slice(0, 6);
+    }
+    function buildHistoryChartHTML() {
+      if (!sessionLogs.length) return "";
+      const recent = sessionLogs.slice(0, 10).reverse();
+      // estimate volume per session from saved items
+      const data = recent.map(s => {
+        let vol = 0;
+        (s.items || []).forEach(it => {
+          const w = extractNum(it.weight) || 0;
+          const r = extractNum(it.reps) || 12;
+          vol += w * r * (it.sets || 3);
+        });
+        return { date: s.date.slice(0, 5), vol: Math.round(vol), dur: s.duration || "00:00", day: s.day };
+      });
+      const maxVol = Math.max(100, ...data.map(d => d.vol));
+      return `
+        <div class="chart-wrap">
+          <div style="font-size:0.72rem;font-weight:800;color:#cbd5e1;margin-bottom:2px;">Volume stimato (ultime ${data.length} sedute)</div>
+          <div class="chart-bars">
+            ${data.map(d => {
+              const hPct = Math.max(6, Math.round((d.vol / maxVol) * 100));
+              const lbl = d.vol >= 1000 ? (d.vol/1000).toFixed(1) + "t" : d.vol + "k";
+              return `<div class="chart-col" title="${d.day} • ${d.dur} • ${d.vol} kg">
+                <div class="chart-val">${lbl}</div>
+                <div class="chart-bar" style="height:${hPct}%;"></div>
+                <div class="chart-lbl">${d.date}</div>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function setExStep(id, step) {
+      weightSteps[id] = step;
+      localStorage.setItem("aw_wsteps", JSON.stringify(weightSteps));
+      render();
+    }
+    function toggleWarmup(id) {
+      warmupChecks[id] = !warmupChecks[id];
+      localStorage.setItem("aw_warmups", JSON.stringify(warmupChecks));
+      render();
+    }
+    function getExHistorySeries(exName) {
+      const vals = [];
+      for (let i = sessionLogs.length - 1; i >= 0; i--) {
+        const s = sessionLogs[i];
+        const found = (s.items || []).find(it => it.name === exName);
+        if (found) {
+          const n = extractNum(found.weight);
+          if (n !== null) vals.push({ w: n, raw: found.weight, reps: found.reps, sets: found.sets, date: s.date });
+        }
+      }
+      return vals.slice(-6);
+    }
+    function renderSparkline(series) {
+      if (!series || series.length < 2) return "";
+      const w = 54, h = 16, pad = 2;
+      const nums = series.map(x => x.w);
+      const min = Math.min(...nums), max = Math.max(...nums);
+      const span = (max - min) || 1;
+      const pts = nums.map((v, i) => {
+        const x = pad + (i / (nums.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / span) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      const trendingUp = nums[nums.length - 1] >= nums[0];
+      const col = trendingUp ? "#22c55e" : "#f59e0b";
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;" aria-label="Trend carichi">
+        <polyline fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+      </svg>`;
+    }
+    function buildHeatBar(list) {
+      if (!list || !list.length) return "";
+      const counts = { Gambe: 0, Spinta: 0, Tirata: 0, Spalle: 0, Braccia: 0, Core: 0 };
+      list.forEach(ex => {
+        if (ex.id && ex.id.includes("_cardio")) return;
+        const z = new Set([...(ex.priZones || []), ...(ex.secZones || [])]);
+        if (z.has("quads") || z.has("hamstrings") || z.has("glutes") || z.has("calves") || z.has("adductors") || z.has("abductors")) counts.Gambe++;
+        if (z.has("chest")) counts.Spinta++;
+        if (z.has("lats") || z.has("traps")) counts.Tirata++;
+        if (z.has("delts_f") || z.has("delts_b")) counts.Spalle++;
+        if (z.has("biceps") || z.has("triceps")) counts.Braccia++;
+        if (z.has("abs") || z.has("obliques")) counts.Core++;
+      });
+      const items = Object.entries(counts).filter(([,v]) => v > 0);
+      if (!items.length) return "";
+      return `<div class="heat-bar">${items.map(([k, v]) => `<span class="heat-chip"><span class="heat-dot ${v >= 2 ? "pri" : "sec"}"></span>${k} ×${v}</span>`).join("")}</div>`;
+    }
+    function buildRecapCard(list, dayTitle) {
+      if (!list || !list.length) return "";
+      let doneEx = 0, doneSets = 0, totalSets = 0, estVolume = 0;
+      list.forEach(ex => {
+        const exDone = Array.from({ length: ex.sets }).filter((_, i) => !!checks[`${ex.id}_${i}`]).length;
+        totalSets += ex.sets;
+        doneSets += exDone;
+        if (exDone === ex.sets && ex.sets > 0) doneEx++;
+        if (!ex.id.includes("_cardio") && exDone > 0) {
+          const wNum = extractNum(weights[ex.id] !== undefined ? weights[ex.id] : ex.defaultWeight) || 0;
+          const rNum = extractNum(ex.reps) || 12;
+          estVolume += Math.round(wNum * rNum * exDone);
+        }
+      });
+      return `
+        <div class="recap-box">
+          <div class="recap-head">
+            <div class="recap-title">🏁 Riepilogo Seduta</div>
+            <span class="badge ${doneSets === totalSets && totalSets > 0 ? "ok" : "accent"}">${doneSets}/${totalSets} serie</span>
+          </div>
+          <div class="recap-stats">
+            <div class="recap-stat">
+              <div class="recap-stat-val">${doneEx}/${list.length}</div>
+              <div class="recap-stat-lbl">Esercizi</div>
+            </div>
+            <div class="recap-stat">
+              <div class="recap-stat-val">${estVolume > 0 ? (estVolume >= 1000 ? (estVolume/1000).toFixed(1) + "t" : estVolume + "kg") : "—"}</div>
+              <div class="recap-stat-lbl">Volume stim.</div>
+            </div>
+            <div class="recap-stat">
+              <div class="recap-stat-val">${formatMMSS(swSec)}</div>
+              <div class="recap-stat-lbl">Tempo</div>
+            </div>
+          </div>
+          <div class="recap-actions">
+            <button class="btn-primary" onclick="saveSessionLog()">💾 Salva seduta</button>
+            <button class="btn-secondary" onclick="copyCurrentWorkout()">📋 Copia riepilogo</button>
+          </div>
+        </div>
+      `;
+    }
 
     // Random form state
     let rCfg = JSON.parse(localStorage.getItem("aw_rcfg") || JSON.stringify({
@@ -971,23 +1351,52 @@
       localStorage.setItem("aw_compact", compactMode ? "1" : "0");
       document.body.classList.toggle("compact-mode", compactMode);
       document.getElementById("btn-compact").classList.toggle("active", compactMode);
+      const _at = document.getElementById("btn-autotimer");
+      if (_at) _at.classList.toggle("active", autoTimer);
+      const _au = document.getElementById("btn-audiotone");
+      if (_au) _au.classList.toggle("active", audioDistinct);
+      const atBtn = document.getElementById("btn-autotimer");
+      if (atBtn) atBtn.classList.toggle("active", autoTimer);
+      const auBtn = document.getElementById("btn-audiotone");
+      if (auBtn) auBtn.classList.toggle("active", audioDistinct);
     }
 
     // Rest Timer
-    let timerInt = null, timeLeft = 0;
-    function playBeep() {
+    let timerInt = null, timeLeft = 0, timerTotal = 0, lastTimerPreset = 60;
+    let audioDistinct = localStorage.getItem("aw_audiodistinct") !== "0";
+    function toggleAudioTone() {
+      audioDistinct = !audioDistinct;
+      localStorage.setItem("aw_audiodistinct", audioDistinct ? "1" : "0");
+      render();
+      showToast(audioDistinct ? "Beep distinti 45s (acuto) / 60s (doppio grave)" : "Beep standard singolo");
+    }
+    function playTone(ctx, freq, startOffset, dur, vol) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      const t0 = ctx.currentTime + startOffset;
+      g.gain.setValueAtTime(vol, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0); o.stop(t0 + dur);
+    }
+    function playBeep(lastDuration) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "sine"; o.frequency.value = 880;
-        g.gain.setValueAtTime(0.18, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.4);
+        if (!audioDistinct) {
+          playTone(ctx, 880, 0, 0.38, 0.18);
+        } else if (lastDuration && lastDuration <= 45) {
+          // 45s or short rest: crisp high double-beep
+          playTone(ctx, 1046, 0, 0.16, 0.2);
+          playTone(ctx, 1318, 0.2, 0.22, 0.2);
+        } else {
+          // 60s+ rest: deeper double-beep so you know by ear
+          playTone(ctx, 523, 0, 0.2, 0.22);
+          playTone(ctx, 440, 0.26, 0.32, 0.22);
+        }
       } catch(e) {}
     }
     function notifyTimerEnd() {
-      playBeep();
+      playBeep(lastTimerPreset);
       if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 250]);
       document.body.classList.remove("flash-alert");
       void document.body.offsetWidth;
@@ -1003,21 +1412,33 @@
     }
     function updateTimerUI() {
       document.getElementById("timer-display").textContent = formatMMSS(Math.max(0, timeLeft));
+      const fill = document.getElementById("timer-prog-fill");
+      const bar = document.querySelector(".timer-bar");
+      if (fill) {
+        const pct = (timerTotal > 0 && timeLeft > 0) ? Math.min(100, Math.round((timeLeft / timerTotal) * 100)) : 0;
+        fill.style.width = pct + "%";
+      }
+      if (bar) {
+        bar.classList.toggle("timer-ending", timeLeft > 0 && timeLeft <= 5);
+      }
     }
     function startTimer(sec) {
       clearInterval(timerInt);
+      timerTotal = sec; lastTimerPreset = sec;
       timeLeft = sec; updateTimerUI();
       timerInt = setInterval(() => {
         timeLeft--; updateTimerUI();
-        if (timeLeft <= 0) { clearInterval(timerInt); notifyTimerEnd(); }
+        if (timeLeft <= 0) { clearInterval(timerInt); timerTotal = 0; updateTimerUI(); notifyTimerEnd(); }
       }, 1000);
     }
     function adjustTimer(delta) {
       if (timeLeft <= 0 && delta > 0) { startTimer(delta); return; }
-      timeLeft = Math.max(0, timeLeft + delta); updateTimerUI();
-      if (timeLeft === 0) clearInterval(timerInt);
+      timeLeft = Math.max(0, timeLeft + delta);
+      if (timeLeft > timerTotal) timerTotal = timeLeft;
+      updateTimerUI();
+      if (timeLeft === 0) { clearInterval(timerInt); timerTotal = 0; updateTimerUI(); }
     }
-    function stopTimer() { clearInterval(timerInt); timeLeft = 0; updateTimerUI(); }
+    function stopTimer() { clearInterval(timerInt); timeLeft = 0; timerTotal = 0; updateTimerUI(); }
 
     // Weight, PR, Notes
     function extractNum(str) {
@@ -1051,24 +1472,85 @@
       notes[id] = val;
       localStorage.setItem("aw_notes", JSON.stringify(notes));
     }
+    let autoTimer = localStorage.getItem("aw_autotimer") !== "0";
+    let sessionLogs = JSON.parse(localStorage.getItem("aw_session_logs") || "[]");
+
+    function toggleAutoTimer() {
+      autoTimer = !autoTimer;
+      localStorage.setItem("aw_autotimer", autoTimer ? "1" : "0");
+      render();
+      showToast(autoTimer ? "Timer automatico attivo" : "Timer automatico disattivato");
+    }
+
     function toggleSet(exId, idx) {
       if (!swInt && swSec === 0) toggleStopwatch();
       const key = `${exId}_${idx}`;
-      checks[key] = !checks[key];
+      const wasDone = !!checks[key];
+      checks[key] = !wasDone;
       localStorage.setItem("aw_checks", JSON.stringify(checks));
+      if (!wasDone && autoTimer) {
+        const list = getCurrentExerciseList();
+        const ex = list.find(e => e.id === exId);
+        if (ex && ex.rest > 0) {
+          startTimer(ex.rest);
+        }
+      }
       render();
+    }
+
+    function saveSessionLog() {
+      const list = getCurrentExerciseList();
+      if (!list.length) return;
+      const doneEx = list.filter(ex => !ex.id.includes("_cardio") && Array.from({length: ex.sets}).some((_, i) => checks[`${ex.id}_${i}`]));
+      if (!doneEx.length) { showToast("Completa almeno una serie per salvare"); return; }
+      const entry = {
+        date: new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit" }),
+        day: document.getElementById("day-title").textContent,
+        duration: formatMMSS(swSec),
+        items: doneEx.map(ex => ({
+          name: ex.name,
+          weight: weights[ex.id] !== undefined ? weights[ex.id] : ex.defaultWeight,
+          sets: ex.sets,
+          reps: ex.reps
+        }))
+      };
+      sessionLogs = [entry, ...sessionLogs].slice(0, 30);
+      localStorage.setItem("aw_session_logs", JSON.stringify(sessionLogs));
+      showToast("Seduta salvata nello storico!");
+      render();
+    }
+
+    function exportLogsCSV() {
+      if (!sessionLogs.length) { showToast("Nessuna seduta nello storico"); return; }
+      const rows = [["Data", "Scheda", "Durata", "Esercizio", "Serie", "Rip", "Carico"]];
+      sessionLogs.forEach(s => {
+        s.items.forEach(it => {
+          rows.push([s.date, s.day, s.duration, it.name, it.sets, it.reps, it.weight]);
+        });
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "AerdnaWorkout_storico.csv";
+      a.click();
+      showToast("Storico CSV esportato!");
     }
 
     function getCurrentExerciseList() {
       if (activeTab === "random") return randomCurrent ? randomCurrent.exercises : [];
       const day = DATA.find(d => d.id === activeTab);
-      return day ? day.exercises : [];
+      if (!day) return [];
+      const extras = dayExtras[day.id] || [];
+      return [...day.exercises, ...extras];
     }
     function resetCurrentDayChecks() {
       const list = getCurrentExerciseList();
       if (!list.length) return;
       if (!confirm("Azzerare tutte le spunte di questa seduta? Carichi e note resteranno salvati.")) return;
-      list.forEach(ex => { for (let i = 0; i < ex.sets; i++) delete checks[`${ex.id}_${i}`]; });
+      list.forEach(ex => { delete warmupChecks[ex.id]; for (let i = 0; i < ex.sets; i++) delete checks[`${ex.id}_${i}`]; });
+      localStorage.setItem("aw_warmups", JSON.stringify(warmupChecks));
       localStorage.setItem("aw_checks", JSON.stringify(checks));
       render();
     }
@@ -1305,7 +1787,215 @@
       }
     }
 
-    function renderExerciseCard(ex) {
+
+    // Extra time exercises aligned with each official day
+    const DAY_EXTRA_SLOTS = {
+      lun: ["legs_iso", "fly", "delt_lat", "arms_tri", "pull_v", "calf", "core"],
+      mer: ["pull_h", "delt_post", "push_h", "glutes", "arms_bi", "legs_pull", "core"],
+      gio: ["arms_tri", "delt_lat", "legs_pull", "push_inc", "pull_v", "delt_post", "calf"],
+      ven: ["legs_push", "pull_h", "fly", "arms_bi", "delt_post", "legs_iso", "core"]
+    };
+
+    function addExtraTime(dayId, extraMins) {
+      const day = DATA.find(d => d.id === dayId);
+      if (!day) return;
+      const count = Math.max(1, Math.min(4, Math.round(extraMins / 8)));
+      const existingNames = new Set([
+        ...day.exercises.map(e => e.name.toLowerCase()),
+        ...(dayExtras[dayId] || []).map(e => e.name.toLowerCase())
+      ]);
+      const preferredSlots = DAY_EXTRA_SLOTS[dayId] || ["fly", "delt_lat", "arms_bi", "arms_tri", "core"];
+      const currentExtras = [...(dayExtras[dayId] || [])];
+      let added = 0;
+
+      for (let i = 0; i < count; i++) {
+        let pick = null;
+        for (const slot of shuffle(preferredSlots)) {
+          const candidates = shuffle(RANDOM_CATALOG.filter(e =>
+            e.slot === slot &&
+            !existingNames.has(e.name.toLowerCase()) &&
+            !e.id.startsWith("off_abs")
+          ));
+          if (candidates.length) { pick = candidates[0]; break; }
+        }
+        if (!pick) {
+          const fallback = shuffle(RANDOM_CATALOG.filter(e => !existingNames.has(e.name.toLowerCase())));
+          pick = fallback[0];
+        }
+        if (!pick) break;
+        existingNames.add(pick.name.toLowerCase());
+        currentExtras.push({
+          ...pick,
+          id: `ext_${dayId}_${pick.id}_${Date.now()}_${i}`,
+          isExtra: true,
+          rir: "RIR 1-2",
+          tempo: "2-1-2",
+          setup: "Regola sedile e cuscini sulla tua postura naturale.",
+          exec: "Movimento fluido e controllato, 1 secondo di pausa in massima contrazione.",
+          breath: "Espira nello sforzo, inspira nel ritorno.",
+          avoid: "Non usare slancio o compensi lombari."
+        });
+        added++;
+      }
+
+      dayExtras[dayId] = currentExtras;
+      localStorage.setItem("aw_day_extras", JSON.stringify(dayExtras));
+      showToast(added ? `Aggiunti ${added} esercizi extra (+${extraMins} min)!` : "Nessun altro esercizio disponibile");
+      render();
+    }
+
+    function clearDayExtras(dayId) {
+      if (!dayExtras[dayId] || !dayExtras[dayId].length) return;
+      dayExtras[dayId].forEach(ex => {
+        for (let i = 0; i < ex.sets; i++) delete checks[`${ex.id}_${i}`];
+      });
+      delete dayExtras[dayId];
+      localStorage.setItem("aw_day_extras", JSON.stringify(dayExtras));
+      localStorage.setItem("aw_checks", JSON.stringify(checks));
+      showToast("Esercizi extra rimossi");
+      render();
+    }
+
+
+    // Post-workout stretching database mapped by anatomical zone
+    const STRETCH_DB = {
+      chest: {
+        name: "Apertura pettorale al muro / palo",
+        zone: "Pettorali",
+        dur: "2 × 30s / lato",
+        desc: "Avambraccio appoggiato allo stipite o alla colonna della macchina, ruota leggermente il busto verso l'esterno finché senti un allungamento dolce."
+      },
+      lats: {
+        name: "Allungamento dorsale in trazione",
+        zone: "Dorsali",
+        dur: "2 × 30s",
+        desc: "Afferrati a una colonna o al cavo fermo all'altezza del petto, arretra i fianchi mantenendo la schiena neutra e respira profondamente."
+      },
+      delts_f: {
+        name: "Stretching spalle trasversale",
+        zone: "Deltoidi",
+        dur: "2 × 25s / lato",
+        desc: "Porta un braccio teso davanti al petto accompagnandolo con l'altra mano sopra il gomito, mantenendo la spalla bassa."
+      },
+      delts_b: {
+        name: "Apertura scapole & deltoide posteriore",
+        zone: "Spalle / Dorso alto",
+        dur: "2 × 25s",
+        desc: "Intreccia le dita davanti a te e spingi i palmi in avanti arrotondando leggermente la parte alta della schiena."
+      },
+      biceps: {
+        name: "Allungamento bicipiti e avambracci",
+        zone: "Bicipiti / Braccia",
+        dur: "2 × 25s / lato",
+        desc: "Braccio disteso all'indietro con palmo rivolto verso il muro (o mano appoggiata alla panca con dita verso di te)."
+      },
+      triceps: {
+        name: "Stretching tricipite dietro la testa",
+        zone: "Tricipiti",
+        dur: "2 × 25s / lato",
+        desc: "Porta la mano dietro la nuca e accompagna delicatamente il gomito verso il basso con l'altra mano, senza inarcare i lombi."
+      },
+      quads: {
+        name: "Allungamento quadricipiti in piedi",
+        zone: "Quadricipiti",
+        dur: "2 × 30s / gamba",
+        desc: "Con una mano in appoggio, porta il tallone verso il gluteo tenendo le ginocchia vicine e il bacino in lieve retroversione."
+      },
+      hamstrings: {
+        name: "Stretching femorali con gamba in appoggio",
+        zone: "Femorali",
+        dur: "2 × 30s / gamba",
+        desc: "Appoggia il tallone su una panca o gradino basso e inclina leggermente il busto in avanti mantenendo la schiena dritta."
+      },
+      glutes: {
+        name: "Allungamento gluteo a «4» da seduto",
+        zone: "Glutei",
+        dur: "2 × 30s / lato",
+        desc: "Seduto su una panca, incrocia la caviglia sul ginocchio opposto e spingi delicatamente il ginocchio verso il basso con schiena neutra."
+      },
+      adductors: {
+        name: "Butterfly stretch (Farfalla) da seduto",
+        zone: "Adduttori",
+        dur: "2 × 30s",
+        desc: "Piante dei piedi unite vicino al bacino, lascia scendere dolcemente le ginocchia verso l'esterno senza molleggiare."
+      },
+      abductors: {
+        name: "Stretching tensore fascia lata / esterno coscia",
+        zone: "Esterno coscia",
+        dur: "2 × 25s / lato",
+        desc: "In piedi incrocia una gamba dietro l'altra e inclina dolcemente il busto sul lato opposto tenendoti a un supporto."
+      },
+      calves: {
+        name: "Allungamento polpacci al muro / gradino",
+        zone: "Polpacci",
+        dur: "2 × 30s / lato",
+        desc: "Lascia scendere il tallone oltre il bordo di un gradino (o spingi il tallone posteriore a terra contro il muro) tenendo la gamba tesa."
+      },
+      abs: {
+        name: "Respirazione diaframmatica & allungamento dolce addome",
+        zone: "Core / Addome",
+        dur: "2 × 30s",
+        desc: "In piedi braccia in alto, allungati verso il soffitto inspirando profondamente nel diaframma senza forzare l'arco lombare."
+      },
+      obliques: {
+        name: "Inclinazione laterale dolce del busto",
+        zone: "Obliqui / Core",
+        dur: "2 × 25s / lato",
+        desc: "Una mano sul fianco, l'altro braccio oltre la testa: inclina lateralmente il busto mantenendo i piedi saldi e il bacino fermo."
+      }
+    };
+
+    let stretchOpen = {};
+    function toggleStretchPanel(key) {
+      stretchOpen[key] = !stretchOpen[key];
+      render();
+    }
+
+    function buildStretchSection(list, key) {
+      if (!list || !list.length) return "";
+      const zoneSet = new Set();
+      list.forEach(ex => {
+        if (ex.id && ex.id.includes("_cardio")) return;
+        (ex.priZones || []).forEach(z => zoneSet.add(z));
+        (ex.secZones || []).forEach(z => zoneSet.add(z));
+      });
+      const picks = [];
+      const priority = ["chest", "lats", "quads", "hamstrings", "glutes", "delts_f", "delts_b", "adductors", "abductors", "calves", "biceps", "triceps", "abs", "obliques"];
+      for (const z of priority) {
+        if (zoneSet.has(z) && STRETCH_DB[z]) picks.push(STRETCH_DB[z]);
+        if (picks.length >= 4) break;
+      }
+      if (!picks.length) return "";
+      const isOpen = !!stretchOpen[key];
+      return `
+        <div class="stretch-box">
+          <div class="stretch-head">
+            <div>
+              <div class="stretch-title">🧘 Vuoi fare stretching?</div>
+              <div class="stretch-sub">Defaticamento consigliato sui gruppi muscolari allenati oggi (${picks.length} esercizi)</div>
+            </div>
+            <button class="q-btn ${isOpen ? "active" : ""}" onclick="toggleStretchPanel('${key}')">${isOpen ? "Nascondi" : "Mostra consigli"}</button>
+          </div>
+          ${isOpen ? `
+            <div class="stretch-list">
+              ${picks.map(s => `
+                <div class="stretch-item">
+                  <div class="stretch-item-top">
+                    <span class="stretch-name">${s.name}</span>
+                    <span class="badge ok">${s.dur}</span>
+                  </div>
+                  <div class="stretch-desc">${s.desc}</div>
+                  <div class="stretch-meta">Target: ${s.zone}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderExerciseCard(origEx, activeExId) {
+      const ex = resolveExercise(origEx);
       const currentW = weights[ex.id] !== undefined ? weights[ex.id] : ex.defaultWeight;
       const curNum = extractNum(currentW);
       const baseNum = extractNum(ex.defaultWeight);
@@ -1337,15 +2027,23 @@
         `;
       }
 
+      const isActiveEx = !isCompleted && activeExId === ex.id;
+      const step = weightSteps[ex.id] || 1;
+      const warmupW = (!isCardio && curNum !== null) ? Math.max(5, Math.round((curNum * 0.55) / 2.5) * 2.5) : null;
+      const isWarmDone = !!warmupChecks[ex.id];
+      const histSeries = !isCardio ? getExHistorySeries(ex.name) : [];
+      const lastEntry = histSeries.length ? histSeries[histSeries.length - 1] : null;
+
       return `
-        <div class="card">
+        <div class="card ${isActiveEx ? "is-active-ex" : ""}">
+          ${isActiveEx ? `<div class="active-pill">▶ Prossimo</div>` : ""}
           ${isCompleted ? `<div style="display:flex;justify-content:flex-end;margin-bottom:6px;"><button class="q-btn" onclick="delete window._expandedDone['${ex.id}'];render();">▾ Riduci a riga</button></div>` : "" }
           <div class="card-header">
             <div>
               <div class="ex-title">${ex.name}</div>
               <div class="ex-brand">${ex.brand}</div>
             </div>
-            <span class="badge accent">${ex.sets} × ${ex.reps}</span>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;"><span class="badge accent">${ex.sets} × ${ex.reps}</span>${ex.isExtra ? '<span class="badge extra-tag">EXTRA</span>' : ""}</div>
           </div>
 
           <div class="ex-meta">
@@ -1370,7 +2068,21 @@
             </div>
           </div>
 
-          <div class="alt-box"><strong>Se occupato →</strong> ${ex.alts}</div>
+          ${!isCardio ? `
+          <div class="alt-box">
+            <div class="alt-box-row">
+              <span>${ex.isSwapped ? `<span class="swapped-badge">SOSTITUITO</span> <span style="font-size:0.72rem;color:#94a3b8;">(orig: ${ex.origName})</span>` : `<strong>Se occupato →</strong> ${ex.alts}`}</span>
+              <div style="display:flex;gap:5px;">
+                ${ex.isSwapped ? `<button type="button" class="swap-btn" onclick="applySwap('${ex.id}', null)">↺ Ripristina</button>` : ""}
+                <button type="button" class="swap-btn" onclick="toggleSwapPanel('${ex.id}')">⇄ Sostituisci</button>
+              </div>
+            </div>
+            ${openSwapId === ex.id ? `
+              <div class="swap-panel">
+                ${getSwapCandidates(origEx).map(c => `<button type="button" class="swap-opt" onclick="applySwap('${ex.id}', '${c.id}')">${c.name}</button>`).join("")}
+              </div>
+            ` : ""}
+          </div>` : `<div class="alt-box"><strong>Se occupato →</strong> ${ex.alts}</div>`}
 
           <details>
             <summary><span>Dettagli esecuzione & settaggio</span><span>▾</span></summary>
@@ -1386,15 +2098,26 @@
             <input type="text" placeholder="Nota regolazione (es. sedile 4, rullo 2)..." value="${(notes[ex.id] || "").replace(/"/g, '&quot;')}" onchange="saveNote('${ex.id}', this.value)" />
           </div>
 
+          ${!isCardio ? `
+          <div class="ex-tools-row">
+            ${warmupW !== null ? `<button type="button" class="warmup-pill ${isWarmDone ? "done" : ""}" onclick="toggleWarmup('${ex.id}')">${isWarmDone ? "✓ Riscald. fatto" : `🔥 Riscald: ~${warmupW} kg (1×8)`}</button>` : "<span></span>"}
+            <div class="step-selector">
+              <span>Passo</span>
+              ${[0.5, 1, 2.5, 5].map(s => `<button type="button" class="step-btn ${step === s ? "active" : ""}" onclick="setExStep('${ex.id}', ${s})">${s}</button>`).join("")}
+            </div>
+          </div>` : ""}
+
           <div class="controls">
             <div class="weight-wrap">
               <div class="weight-box">
                 <label>CARICO</label>
-                ${isCardio ? "" : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', -1, '${ex.defaultWeight.replace(/'/g, "\\'")}')">−</button>`}
-                <input id="w_${ex.id}" type="text" value="${currentW.replace(/"/g, '&quot;')}" onchange="saveWeight('${ex.id}', this.value, '${ex.defaultWeight.replace(/'/g, "\\'")}')" />
-                ${isCardio ? "" : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', 1, '${ex.defaultWeight.replace(/'/g, "\\'")}')">+</button>`}
+                ${isCardio ? "" : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', -${step}, '${ex.defaultWeight.replace(/'/g, "\'")}')">−</button>`}
+                <input id="w_${ex.id}" type="text" value="${currentW.replace(/"/g, '&quot;')}" onchange="saveWeight('${ex.id}', this.value, '${ex.defaultWeight.replace(/'/g, "\'")}')" />
+                ${isCardio ? "" : `<button class="w-btn" type="button" onclick="adjustWeight('${ex.id}', ${step}, '${ex.defaultWeight.replace(/'/g, "\'")}')">+</button>`}
               </div>
-              ${!isCardio && prNum !== null ? `<div class="pr-line">PR: <strong>${prNum} kg</strong> • vs base: ${deltaTxt}</div>` : ""}
+              ${!isCardio && prNum !== null ? `<div class="spark-row"><div class="pr-line">PR: <strong>${prNum} kg</strong> • vs base: ${deltaTxt}</div>${renderSparkline(histSeries)}</div>` : ""}
+              ${lastEntry ? `<div class="last-line">Ultima: <strong>${lastEntry.raw}</strong> • ${lastEntry.sets}×${lastEntry.reps} (${lastEntry.date})</div>` : ""}
+              ${!isCardio && isCompleted && curNum !== null ? `<div class="prog-hint">💡 Ottimo! Prossima volta prova +${step} kg <button type="button" onclick="adjustWeight('${ex.id}', ${step}, '${ex.defaultWeight.replace(/'/g, "\'")}')">Applica</button></div>` : ""}
             </div>
             <div class="sets-row">${setButtons}</div>
           </div>
@@ -1446,6 +2169,17 @@
               <span style="display:inline-flex; align-items:center; gap:6px;"><span class="swatch sec"></span><strong>Arancione</strong> = Secondario</span>
             </div>
             <p>Ogni scheda include <strong>Se occupato →</strong>, il campo per le <strong>note di regolazione</strong> (es. sedile/rullo), il <strong>RIR</strong> target e il <strong>Tempo</strong> consigliato.</p>
+          </div>
+          <div class="card info-card">
+            <h3>Storico Sedute & Export CSV</h3>
+            <p>Sedute salvate: <strong>${sessionLogs.length}</strong>. Usa <strong>💾 Salva seduta</strong> a fine allenamento per registrare i carichi.</p>
+            <button class="btn-secondary" style="margin-top:6px;" onclick="exportLogsCSV()">📊 Esporta storico CSV</button>
+            ${buildHistoryChartHTML()}
+            ${sessionLogs.length ? sessionLogs.slice(0, 5).map(s => `
+              <div class="history-item">
+                <div><strong>${s.day}</strong><div style="color:var(--muted); font-size:0.68rem;">${s.date} • Durata ${s.duration} • ${s.items.length} esercizi</div></div>
+              </div>
+            `).join("") : ""}
           </div>
           <div class="card info-card">
             <h3>Manutenzione</h3>
@@ -1534,7 +2268,10 @@
               <button class="btn-primary" onclick="generateRandomWorkout()">🎲 Genera / Rigenera Seduta Random (${RANDOM_CATALOG.length} esercizi)</button>
             </div>
           </div>
-          ${list.map(renderExerciseCard).join("")}
+          ${list.length ? buildHeatBar(list) : ''}
+          ${(() => { const a = list.find(ex => Array.from({ length: ex.sets }).some((_, i) => !checks[`${ex.id}_${i}`])); const aid = a ? a.id : null; return list.map(ex => renderExerciseCard(ex, aid)).join(''); })()}
+          ${list.length ? buildStretchSection(list, 'random') : ''}
+          ${list.length ? buildRecapCard(list, randomCurrent.title) : ''}
           ${histHtml}
         `;
         return;
@@ -1545,15 +2282,35 @@
       durPill.textContent = day.duration;
       document.getElementById("day-title").textContent = day.title;
 
+      const extras = dayExtras[day.id] || [];
+      const fullList = [...day.exercises, ...extras];
       let totalSets = 0, doneSets = 0;
-      day.exercises.forEach(ex => {
+      fullList.forEach(ex => {
         for (let i = 0; i < ex.sets; i++) { totalSets++; if (checks[`${ex.id}_${i}`]) doneSets++; }
       });
       const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
       document.getElementById("progress-text").textContent = `${doneSets} / ${totalSets} serie (${pct}%)`;
       document.getElementById("progress-fill").style.width = `${pct}%`;
 
-      content.innerHTML = day.exercises.map(renderExerciseCard).join("");
+      const extraBar = `
+        <div class="extra-bar">
+          <div>
+            <div class="extra-bar-title">Hai tempo in più oggi?</div>
+            <div class="extra-bar-sub">Aggiunge esercizi in linea con la giornata</div>
+          </div>
+          <div class="extra-chips">
+            <button class="q-btn" onclick="addExtraTime('${day.id}', 10)">+10m</button>
+            <button class="q-btn" onclick="addExtraTime('${day.id}', 15)">+15m</button>
+            <button class="q-btn" onclick="addExtraTime('${day.id}', 20)">+20m</button>
+            <button class="q-btn" onclick="addExtraTime('${day.id}', 30)">+30m</button>
+            ${extras.length ? `<button class="q-btn" onclick="clearDayExtras('${day.id}')" style="color:#fda4af;border-color:rgba(244,63,94,0.4);">✕ Rimuovi extra (${extras.length})</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      const activeDayEx = fullList.find(ex => Array.from({ length: ex.sets }).some((_, i) => !checks[`${ex.id}_${i}`]));
+      const activeDayExId = activeDayEx ? activeDayEx.id : null;
+      content.innerHTML = buildHeatBar(fullList) + fullList.map(ex => renderExerciseCard(ex, activeDayExId)).join("") + extraBar + buildStretchSection(fullList, day.id) + buildRecapCard(fullList, day.title);
     }
 
 
@@ -1583,6 +2340,9 @@
         }
       }, { passive: true });
     })();
+
+    window.addEventListener("offline", () => showToast("Modalità offline attiva — i dati restano salvati in locale"));
+    window.addEventListener("online", () => showToast("Connessione ripristinata"));
 
     render();
   </script>
