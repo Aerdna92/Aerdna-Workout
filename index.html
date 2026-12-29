@@ -344,6 +344,36 @@
       background: var(--surface-2); color: #fff;
     }
     .t-btn.primary { background: var(--accent); color: #050a14; border-color: var(--accent); }
+
+    /* Swipe container */
+    .swipe-zone { touch-action: pan-y; }
+    .done-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 13px; border-radius: 13px; margin-bottom: 10px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #cbd5e1; font-size: 0.82rem; cursor: pointer;
+    }
+    .done-summary-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .done-check {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      background: var(--ok); color: #05140a; font-weight: 900; font-size: 0.78rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .done-title { font-weight: 700; color: #bbf7d0; text-decoration: line-through; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .done-meta { font-size: 0.72rem; color: #86efac; white-space: nowrap; font-weight: 700; }
+    .machine-picker {
+      max-height: 220px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding: 8px; border-radius: 12px; background: #081020; border: 1px solid var(--border);
+    }
+    .mp-item {
+      display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 0.72rem; cursor: pointer; color: #cbd5e1;
+    }
+    .mp-item.picked { border-color: var(--accent); background: var(--accent-glow); color: #fff; font-weight: 700; }
+    .mp-item input { margin-top: 2px; accent-color: var(--accent); }
+    .picker-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: #0f172a; border: 1px solid var(--accent); color: #fff;
@@ -398,7 +428,7 @@
       </div>
     </div>
 
-    <main id="content"></main>
+    <main id="content" class="swipe-zone"></main>
   </div>
 
   <div class="timer-bar">
@@ -793,77 +823,76 @@
       }
     ];
 
-    // ENCYCLOPEDIC RANDOM CATALOG (60+ machines/exercises)
+    // ENCYCLOPEDIC RANDOM CATALOG (includes all official machines + full gym park)
     const RANDOM_CATALOG = [
-      // GAMBE & GLUTEI
-      { id: "r_pend", name: "Pendulum Squat", group: "gambe", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "10-12", rest: 75, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Hack Squat, Leg Press 45°", query: "Pendulum Squat machine" },
-      { id: "r_hack", name: "Hack Squat Machine", group: "gambe", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "10-12", rest: 75, defaultWeight: "50 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: ["Glutei"], priZones: ["quads"], secZones: ["glutes"], alts: "Pendulum Squat, Leg Press 45°", query: "Hack Squat machine" },
-      { id: "r_rhack", name: "Reverse Hack Squat", group: "gambe", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Glutei", "Femorali"], secondary: ["Quadricipiti"], priZones: ["glutes", "hamstrings"], secZones: ["quads"], alts: "Hip Thrust, V-Squat", query: "Reverse Hack Squat machine" },
-      { id: "r_belt", name: "Belt Squat Machine", group: "gambe", style: "plate", brand: "Specialist", sets: 3, reps: "12-15", rest: 75, defaultWeight: "50 kg", impact: "Zero carico schiena", primary: ["Quadricipiti", "Glutei"], secondary: ["Adduttori"], priZones: ["quads", "glutes"], secZones: ["adductors"], alts: "Leg Press 45°, Pendulum Squat", query: "Belt Squat machine" },
-      { id: "r_vsquat", name: "V-Squat Machine", group: "gambe", style: "plate", brand: "Hammer / Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Hack Squat, Pendulum Squat", query: "V Squat machine" },
-      { id: "r_lp45", name: "Leg Press 45°", group: "gambe", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "80 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Horizontal Leg Press, Hack Squat", query: "Leg Press 45 machine" },
-      { id: "r_slp", name: "Single-Leg Press (Unilaterale)", group: "gambe", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "12/gamba", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Adduttori"], priZones: ["quads", "glutes"], secZones: ["adductors"], alts: "Bulgarian Split Squat guidato", query: "Single Leg Press machine" },
-      { id: "r_lpo", name: "Horizontal Leg Press", group: "gambe", style: "machine", brand: "Matrix / Technogym", sets: 3, reps: "12-15", rest: 60, defaultWeight: "65 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: ["Glutei"], priZones: ["quads"], secZones: ["glutes"], alts: "Leg Press 45°, Leg Extension", query: "Horizontal Leg Press machine" },
-      { id: "r_smithsq", name: "Smith Machine Split Squat", group: "gambe", style: "plate", brand: "Multipower", sets: 3, reps: "10-12/gamba", rest: 60, defaultWeight: "20 kg", impact: "Moderato", primary: ["Quadricipiti", "Glutei"], secondary: ["Core"], priZones: ["quads", "glutes"], secZones: ["abs"], alts: "Affondi con manubri, Single-Leg Press", query: "Smith Machine Split Squat" },
-      { id: "r_lext", name: "Leg Extension", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "36 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: [], priZones: ["quads"], secZones: [], alts: "Sissy Squat guidato", query: "Leg Extension machine" },
-      { id: "r_lycurl", name: "Lying Leg Curl (Sdraiato)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "41 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Glutei", "Polpacci"], priZones: ["hamstrings"], secZones: ["glutes", "calves"], alts: "Seated Leg Curl, GHD", query: "Lying Leg Curl machine" },
-      { id: "r_securl", name: "Seated Leg Curl (Seduto)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Polpacci"], priZones: ["hamstrings"], secZones: ["calves"], alts: "Lying Leg Curl", query: "Seated Leg Curl machine" },
-      { id: "r_stcurl", name: "Standing Single Leg Curl", group: "gambe", style: "machine", brand: "Panatta / Hammer", sets: 3, reps: "12-15/gamba", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Glutei"], priZones: ["hamstrings"], secZones: ["glutes"], alts: "Lying Leg Curl", query: "Standing Single Leg Curl machine" },
-      { id: "r_ghd", name: "Glute Ham Developer (GHD)", group: "gambe", style: "plate", brand: "Specialist", sets: 3, reps: "10-12", rest: 60, defaultWeight: "Corpo libero", impact: "Impegnativo", primary: ["Femorali", "Glutei"], secondary: ["Core"], priZones: ["hamstrings", "glutes"], secZones: ["abs"], alts: "Lying Leg Curl, 45° Back Extension", query: "Glute Ham Developer exercise" },
-      { id: "r_hip", name: "Hip Thrust / Glute Drive", group: "gambe", style: "plate", brand: "Panatta / Diamond", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Glutei"], secondary: ["Femorali"], priZones: ["glutes"], secZones: ["hamstrings"], alts: "Glute Bridge, Kickback ai cavi", query: "Glute Drive Hip Thrust machine" },
-      { id: "r_kick", name: "Glute Kickback Machine", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15/gamba", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Glutei"], secondary: ["Femorali"], priZones: ["glutes"], secZones: ["hamstrings"], alts: "Slanci glutei al cavo basso", query: "Glute Kickback machine" },
-      { id: "r_abd", name: "Abductor Machine (Apertura)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "54 kg", impact: "Schiena OK", primary: ["Esterno Coscia", "Gluteo Medio"], secondary: [], priZones: ["abductors", "glutes"], secZones: [], alts: "Abduzione cavo basso", query: "Abductor machine" },
-      { id: "r_add", name: "Adductor Machine (Chiusura)", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "50 kg", impact: "Schiena OK", primary: ["Interno Coscia", "Adduttori"], secondary: [], priZones: ["adductors"], secZones: [], alts: "Adduzione cavo basso", query: "Adductor machine" },
-      { id: "r_scalf", name: "Standing Calf Raise", group: "gambe", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15-20", rest: 45, defaultWeight: "32 kg", impact: "Schiena OK", primary: ["Polpacci"], secondary: [], priZones: ["calves"], secZones: [], alts: "Donkey Calf, Calf su Leg Press", query: "Standing Calf Raise machine" },
-      { id: "r_seatcalf", name: "Seated Calf Raise", group: "gambe", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "15-20", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Polpacci (Soleo)"], secondary: [], priZones: ["calves"], secZones: [], alts: "Standing Calf Raise", query: "Seated Calf Raise machine" },
-      { id: "r_donkey", name: "Donkey Calf Machine", group: "gambe", style: "machine", brand: "Panatta / Specialist", sets: 3, reps: "15-20", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Polpacci"], secondary: [], priZones: ["calves"], secZones: [], alts: "Standing Calf Raise", query: "Donkey Calf Raise machine" },
-      { id: "r_sled", name: "Sled Push / Prowler", group: "gambe", style: "plate", brand: "Funzionale", sets: 3, reps: "20-30 m", rest: 60, defaultWeight: "40 kg", impact: "Cardio + Gambe", primary: ["Quadricipiti", "Glutei"], secondary: ["Polpacci", "Core"], priZones: ["quads", "glutes"], secZones: ["calves", "abs"], alts: "Leg Press ad alte reps", query: "Sled Push Prowler exercise" },
+      // UFFICIALI (sempre inclusi nel pool)
+      { id: "off_lp45", name: "Leg Press 45° / Pendulum Squat", group: "gambe", slot: "legs_push", style: "plate", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "81 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali", "Adduttori"], priZones: ["quads", "glutes"], secZones: ["hamstrings", "adductors"], alts: "Leg Press Orizzontale, Hack Squat", query: "Panatta Leg Press 45 machine" },
+      { id: "off_ccpress", name: "Converging Chest Press", group: "petto", slot: "push_h", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "41 kg", impact: "Schiena OK", primary: ["Pettorale Medio"], secondary: ["Tricipiti", "Deltoide Ant."], priZones: ["chest"], secZones: ["triceps", "delts_f"], alts: "Chest Press standard", query: "Panatta Converging Chest Press machine" },
+      { id: "off_srowc", name: "Super Rowing Circular", group: "dorso", slot: "pull_h", style: "plate", brand: "Panatta (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "17 kg", impact: "Schiena OK", primary: ["Gran Dorsale", "Romboidi"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"], alts: "Super Power Row, Pulley basso", query: "Panatta Super Rowing Circular machine" },
+      { id: "off_shpress", name: "Shoulder Press Convergente", group: "spalle", slot: "push_v", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Deltoidi Ant./Lat."], secondary: ["Tricipiti", "Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["triceps", "traps"], alts: "Lento avanti manubri", query: "Panatta Shoulder Press machine" },
+      { id: "off_highrow", name: "Iso-Lateral High Row / Lat Machine", group: "dorso", slot: "pull_v", style: "plate", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"], alts: "Lat Machine classica", query: "Panatta Iso Lateral High Row machine" },
+      { id: "off_incpress", name: "Super Incline Chest Press", group: "petto", slot: "push_inc", style: "plate", brand: "Panatta (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "15 kg/lato", impact: "Schiena OK", primary: ["Pettorale Alto"], secondary: ["Deltoide Ant.", "Tricipiti"], priZones: ["chest"], secZones: ["delts_f", "triceps"], alts: "Distensioni manubri inclinata", query: "Panatta Super Incline Chest Press machine" },
+      { id: "off_lcurl", name: "Lying Leg Curl (Sdraiato)", group: "gambe", slot: "legs_pull", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "12-15", rest: 45, defaultWeight: "41 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Glutei", "Polpacci"], priZones: ["hamstrings"], secZones: ["glutes", "calves"], alts: "Seated Leg Curl", query: "Panatta Lying Leg Curl machine" },
+      { id: "off_latr", name: "Lateral Raise Convergente", group: "spalle", slot: "delt_lat", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "15", rest: 45, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Deltoide Laterale"], secondary: ["Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["traps"], alts: "Alzate laterali manubri", query: "Panatta Lateral Raise machine" },
+      { id: "off_spowrow", name: "Super Power Row", group: "dorso", slot: "pull_h", style: "plate", brand: "Panatta (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "34 kg", impact: "Schiena OK", primary: ["Gran Dorsale", "Centro Schiena"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"], alts: "Iso-Lateral Low Row", query: "Panatta Super Power Row machine" },
+      { id: "off_pec", name: "Pec Deck / Chest Fly", group: "petto", slot: "fly", style: "machine", brand: "Matrix / Diamond (Scheda)", sets: 3, reps: "12-15", rest: 45, defaultWeight: "36 kg", impact: "Schiena OK", primary: ["Pettorali"], secondary: ["Deltoide Ant."], priZones: ["chest"], secZones: ["delts_f"], alts: "Cable Crossover", query: "Matrix Pec Deck Chest Fly machine" },
+      { id: "off_lext", name: "Leg Extension", group: "gambe", slot: "legs_iso", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "15", rest: 45, defaultWeight: "36 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: [], priZones: ["quads"], secZones: [], alts: "Leg Press piedi bassi", query: "Panatta Leg Extension machine" },
+      { id: "off_curl", name: "Arm Curl Iso-Lateral (Panca Scott)", group: "braccia", slot: "arms_bi", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Curl ai cavi", query: "Panatta Arm Curl machine" },
+      { id: "off_hip", name: "Hip Thrust Machine / Glute Drive", group: "gambe", slot: "glutes", style: "plate", brand: "Panatta / Diamond (Scheda)", sets: 3, reps: "12-15", rest: 60, defaultWeight: "38 kg", impact: "Schiena OK", primary: ["Glutei"], secondary: ["Femorali"], priZones: ["glutes"], secZones: ["hamstrings"], alts: "Glute Bridge", query: "Panatta Hip Thrust machine" },
+      { id: "off_abd", name: "Abductor Machine (Apertura)", group: "gambe", slot: "legs_iso", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "15", rest: 45, defaultWeight: "54 kg", impact: "Schiena OK", primary: ["Esterno Coscia", "Gluteo Medio"], secondary: [], priZones: ["abductors", "glutes"], secZones: [], alts: "Abduzione cavo basso", query: "Matrix Abductor machine" },
+      { id: "off_add", name: "Adductor Machine (Chiusura)", group: "gambe", slot: "legs_iso", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "15", rest: 45, defaultWeight: "50 kg", impact: "Schiena OK", primary: ["Interno Coscia", "Adduttori"], secondary: [], priZones: ["adductors"], secZones: [], alts: "Adduzione cavo basso", query: "Matrix Adductor machine" },
+      { id: "off_calf", name: "Standing Calf Raise (In Piedi)", group: "gambe", slot: "calf", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "15-20", rest: 45, defaultWeight: "32 kg", impact: "Schiena OK", primary: ["Polpacci"], secondary: [], priZones: ["calves"], secZones: [], alts: "Seated Calf Raise", query: "Panatta Standing Calf Raise machine" },
+      { id: "off_tri", name: "Triceps Dip Machine", group: "braccia", slot: "arms_tri", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "12-15", rest: 45, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: ["Pettorale", "Deltoide Ant."], priZones: ["triceps"], secZones: ["chest", "delts_f"], alts: "Pushdown ai cavi", query: "Panatta Triceps Dip machine" },
+      { id: "off_abs", name: "Total Abdominal Machine", group: "core", slot: "core", style: "machine", brand: "Panatta / Matrix (Scheda)", sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Retto Addominale"], secondary: ["Obliqui"], priZones: ["abs"], secZones: ["obliques"], alts: "Ab Coaster", query: "Panatta Total Abdominal machine" },
 
-      // DORSO
-      { id: "r_spowrow", name: "Super Power Row", group: "dorso", style: "plate", brand: "Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "34 kg", impact: "Schiena OK", primary: ["Gran Dorsale", "Centro Schiena"], secondary: ["Bicipiti", "Trapezio", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "traps", "delts_b"], alts: "Iso-Lateral Low Row, T-Bar Row", query: "Panatta Super Power Row machine" },
-      { id: "r_srowc", name: "Super Rowing Circular", group: "dorso", style: "plate", brand: "Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "17 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Chest Supported Row", query: "Panatta Super Rowing Circular machine" },
-      { id: "r_highrow", name: "Iso-Lateral High Row", group: "dorso", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "delts_b"], alts: "Lat Machine, Diverging Pulldown", query: "Iso Lateral High Row machine" },
-      { id: "r_lowrow", name: "Iso-Lateral Low Row", group: "dorso", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Super Power Row, Pulley Basso", query: "Iso Lateral Low Row machine" },
-      { id: "r_tbar", name: "T-Bar Row con supporto petto", group: "dorso", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "10-12", rest: 60, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Centro Schiena", "Trapezio"], secondary: ["Gran Dorsale", "Bicipiti"], priZones: ["lats", "traps"], secZones: ["biceps", "delts_b"], alts: "Chest Supported Row", query: "Chest Supported T-Bar Row machine" },
-      { id: "r_latconv", name: "Diverging Lat Pulldown", group: "dorso", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti"], priZones: ["lats"], secZones: ["biceps"], alts: "Lat Machine classica", query: "Diverging Lat Pulldown machine" },
-      { id: "r_maggrip", name: "Mag-Grip Cable Row (Presa Neutra)", group: "dorso", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Moderato", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Pulley basso", query: "Mag Grip Seated Cable Row" },
-      { id: "r_pullover", name: "Pullover Machine", group: "dorso", style: "machine", brand: "Nautilus / Panatta", sets: 3, reps: "12-15", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Pettorali", "Tricipiti"], priZones: ["lats"], secZones: ["chest", "triceps"], alts: "Straight-Arm Pulldown", query: "Pullover Machine exercise" },
-      { id: "r_sapull", name: "Straight-Arm Cable Pulldown", group: "dorso", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "20 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Tricipiti", "Core"], priZones: ["lats"], secZones: ["triceps", "abs"], alts: "Pullover Machine", query: "Straight Arm Cable Pulldown" },
-      { id: "r_seal", name: "Seal Row / Prone Row", group: "dorso", style: "plate", brand: "Panca alta", sets: 3, reps: "12", rest: 60, defaultWeight: "14 kg/mano", impact: "Zero carico schiena", primary: ["Gran Dorsale", "Romboidi"], secondary: ["Bicipiti", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "delts_b"], alts: "Super Rowing Circular", query: "Seal Row dumbbells" },
+      // EXTRA GAMBE & GLUTEI
+      { id: "r_pend", name: "Pendulum Squat", group: "gambe", slot: "legs_push", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "10-12", rest: 75, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Hack Squat, Leg Press 45°", query: "Pendulum Squat machine" },
+      { id: "r_hack", name: "Hack Squat Machine", group: "gambe", slot: "legs_push", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "10-12", rest: 75, defaultWeight: "50 kg", impact: "Schiena OK", primary: ["Quadricipiti"], secondary: ["Glutei"], priZones: ["quads"], secZones: ["glutes"], alts: "Pendulum Squat", query: "Hack Squat machine" },
+      { id: "r_rhack", name: "Reverse Hack Squat", group: "gambe", slot: "glutes", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Glutei", "Femorali"], secondary: ["Quadricipiti"], priZones: ["glutes", "hamstrings"], secZones: ["quads"], alts: "Hip Thrust", query: "Reverse Hack Squat machine" },
+      { id: "r_belt", name: "Belt Squat Machine", group: "gambe", slot: "legs_push", style: "plate", brand: "Specialist", sets: 3, reps: "12-15", rest: 75, defaultWeight: "50 kg", impact: "Zero carico schiena", primary: ["Quadricipiti", "Glutei"], secondary: ["Adduttori"], priZones: ["quads", "glutes"], secZones: ["adductors"], alts: "Leg Press 45°", query: "Belt Squat machine" },
+      { id: "r_vsquat", name: "V-Squat Machine", group: "gambe", slot: "legs_push", style: "plate", brand: "Hammer / Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Femorali"], priZones: ["quads", "glutes"], secZones: ["hamstrings"], alts: "Hack Squat", query: "V Squat machine" },
+      { id: "r_slp", name: "Single-Leg Press (Unilaterale)", group: "gambe", slot: "legs_push", style: "plate", brand: "Panatta / Matrix", sets: 3, reps: "12/gamba", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Quadricipiti", "Glutei"], secondary: ["Adduttori"], priZones: ["quads", "glutes"], secZones: ["adductors"], alts: "Leg Press 45°", query: "Single Leg Press machine" },
+      { id: "r_securl", name: "Seated Leg Curl (Seduto)", group: "gambe", slot: "legs_pull", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Polpacci"], priZones: ["hamstrings"], secZones: ["calves"], alts: "Lying Leg Curl", query: "Seated Leg Curl machine" },
+      { id: "r_stcurl", name: "Standing Single Leg Curl", group: "gambe", slot: "legs_pull", style: "machine", brand: "Panatta / Hammer", sets: 3, reps: "12-15/gamba", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Femorali"], secondary: ["Glutei"], priZones: ["hamstrings"], secZones: ["glutes"], alts: "Lying Leg Curl", query: "Standing Single Leg Curl machine" },
+      { id: "r_ghd", name: "Glute Ham Developer (GHD)", group: "gambe", slot: "legs_pull", style: "plate", brand: "Specialist", sets: 3, reps: "10-12", rest: 60, defaultWeight: "Corpo libero", impact: "Impegnativo", primary: ["Femorali", "Glutei"], secondary: ["Core"], priZones: ["hamstrings", "glutes"], secZones: ["abs"], alts: "Lying Leg Curl", query: "Glute Ham Developer exercise" },
+      { id: "r_kick", name: "Glute Kickback Machine", group: "gambe", slot: "glutes", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15/gamba", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Glutei"], secondary: ["Femorali"], priZones: ["glutes"], secZones: ["hamstrings"], alts: "Hip Thrust", query: "Glute Kickback machine" },
+      { id: "r_seatcalf", name: "Seated Calf Raise", group: "gambe", slot: "calf", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "15-20", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Polpacci (Soleo)"], secondary: [], priZones: ["calves"], secZones: [], alts: "Standing Calf Raise", query: "Seated Calf Raise machine" },
+      { id: "r_donkey", name: "Donkey Calf Machine", group: "gambe", slot: "calf", style: "machine", brand: "Panatta / Specialist", sets: 3, reps: "15-20", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Polpacci"], secondary: [], priZones: ["calves"], secZones: [], alts: "Standing Calf Raise", query: "Donkey Calf Raise machine" },
 
-      // PETTO
-      { id: "r_ccpress", name: "Converging Chest Press", group: "petto", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "41 kg", impact: "Schiena OK", primary: ["Pettorale Medio"], secondary: ["Tricipiti", "Deltoide Ant."], priZones: ["chest"], secZones: ["triceps", "delts_f"], alts: "Chest Press standard", query: "Converging Chest Press machine" },
-      { id: "r_incpress", name: "Super Incline Chest Press", group: "petto", style: "plate", brand: "Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "15 kg/lato", impact: "Schiena OK", primary: ["Pettorale Alto"], secondary: ["Deltoide Ant.", "Tricipiti"], priZones: ["chest"], secZones: ["delts_f", "triceps"], alts: "Distensioni manubri inclinata", query: "Super Incline Chest Press machine" },
-      { id: "r_decpress", name: "Decline Chest Press (Plate Loaded)", group: "petto", style: "plate", brand: "Hammer / Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "30 kg", impact: "Schiena OK", primary: ["Pettorale Basso"], secondary: ["Tricipiti", "Deltoide Ant."], priZones: ["chest"], secZones: ["triceps", "delts_f"], alts: "Chest Dip Machine", query: "Decline Chest Press machine" },
-      { id: "r_pec", name: "Pec Deck / Butterfly", group: "petto", style: "machine", brand: "Matrix / Diamond", sets: 3, reps: "12-15", rest: 45, defaultWeight: "36 kg", impact: "Schiena OK", primary: ["Pettorali"], secondary: ["Deltoide Ant."], priZones: ["chest"], secZones: ["delts_f"], alts: "Cable Crossover", query: "Pec Deck Butterfly machine" },
-      { id: "r_ccfly", name: "Cable Crossover (Dual Pulley)", group: "petto", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "15 kg/lato", impact: "Schiena OK", primary: ["Pettorali"], secondary: ["Deltoide Ant.", "Core"], priZones: ["chest"], secZones: ["delts_f", "abs"], alts: "Pec Deck", query: "Cable Crossover chest fly" },
-      { id: "r_lthfly", name: "Low-to-High Cable Fly", group: "petto", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "10 kg/lato", impact: "Schiena OK", primary: ["Pettorale Alto"], secondary: ["Deltoide Ant."], priZones: ["chest"], secZones: ["delts_f"], alts: "Incline Press", query: "Low to High Cable Fly" },
-      { id: "r_cdip", name: "Chest Dip Machine", group: "petto", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "30 kg", impact: "Schiena OK", primary: ["Pettorale Basso"], secondary: ["Tricipiti"], priZones: ["chest"], secZones: ["triceps"], alts: "Decline Chest Press", query: "Chest Dip machine" },
+      // EXTRA DORSO
+      { id: "r_lowrow", name: "Iso-Lateral Low Row", group: "dorso", slot: "pull_h", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Super Power Row", query: "Iso Lateral Low Row machine" },
+      { id: "r_tbar", name: "T-Bar Row con supporto petto", group: "dorso", slot: "pull_h", style: "plate", brand: "Panatta / Hammer", sets: 3, reps: "10-12", rest: 60, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Centro Schiena", "Trapezio"], secondary: ["Gran Dorsale", "Bicipiti"], priZones: ["lats", "traps"], secZones: ["biceps", "delts_b"], alts: "Super Rowing Circular", query: "Chest Supported T-Bar Row machine" },
+      { id: "r_latconv", name: "Diverging Lat Pulldown", group: "dorso", slot: "pull_v", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "45 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Bicipiti"], priZones: ["lats"], secZones: ["biceps"], alts: "Iso-Lateral High Row", query: "Diverging Lat Pulldown machine" },
+      { id: "r_maggrip", name: "Mag-Grip Cable Row (Presa Neutra)", group: "dorso", slot: "pull_h", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 60, defaultWeight: "40 kg", impact: "Moderato", primary: ["Gran Dorsale"], secondary: ["Bicipiti", "Trapezio"], priZones: ["lats"], secZones: ["biceps", "traps"], alts: "Pulley basso", query: "Mag Grip Seated Cable Row" },
+      { id: "r_pullover", name: "Pullover Machine", group: "dorso", slot: "pull_v", style: "machine", brand: "Nautilus / Panatta", sets: 3, reps: "12-15", rest: 45, defaultWeight: "35 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Pettorali", "Tricipiti"], priZones: ["lats"], secZones: ["chest", "triceps"], alts: "Straight-Arm Pulldown", query: "Pullover Machine exercise" },
+      { id: "r_sapull", name: "Straight-Arm Cable Pulldown", group: "dorso", slot: "pull_v", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "20 kg", impact: "Schiena OK", primary: ["Gran Dorsale"], secondary: ["Tricipiti", "Core"], priZones: ["lats"], secZones: ["triceps", "abs"], alts: "Pullover Machine", query: "Straight Arm Cable Pulldown" },
+      { id: "r_seal", name: "Seal Row / Prone Row", group: "dorso", slot: "pull_h", style: "plate", brand: "Panca alta", sets: 3, reps: "12", rest: 60, defaultWeight: "14 kg/mano", impact: "Zero carico schiena", primary: ["Gran Dorsale", "Romboidi"], secondary: ["Bicipiti", "Deltoide Post."], priZones: ["lats"], secZones: ["biceps", "delts_b"], alts: "Super Rowing Circular", query: "Seal Row dumbbells" },
 
-      // SPALLE
-      { id: "r_shpress", name: "Shoulder Press Convergente", group: "spalle", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 60, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Deltoidi Ant./Lat."], secondary: ["Tricipiti", "Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["triceps", "traps"], alts: "Lento avanti manubri", query: "Shoulder Press converging machine" },
-      { id: "r_latm", name: "Lateral Raise Machine", group: "spalle", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Deltoide Laterale"], secondary: ["Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["traps"], alts: "Alzate laterali ai cavi", query: "Lateral Raise machine" },
-      { id: "r_rpec", name: "Rear Delt / Reverse Pec Deck", group: "spalle", style: "machine", brand: "Matrix / Panatta", sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Deltoide Posteriore"], secondary: ["Trapezio", "Romboidi"], priZones: ["delts_b"], secZones: ["traps"], alts: "Face Pull ai cavi", query: "Reverse Pec Deck Rear Delt machine" },
-      { id: "r_face", name: "Face Pull ai cavi (Corda)", group: "spalle", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Deltoide Posteriore", "Trapezio"], secondary: ["Bicipiti"], priZones: ["delts_b", "traps"], secZones: ["biceps"], alts: "Reverse Pec Deck", query: "Cable Face Pull exercise" },
-      { id: "r_clat", name: "Cable Lateral Raise (Singolo)", group: "spalle", style: "cable", brand: "Cavi", sets: 3, reps: "15/lato", rest: 45, defaultWeight: "7 kg", impact: "Schiena OK", primary: ["Deltoide Laterale"], secondary: ["Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["traps"], alts: "Lateral Raise Machine", query: "Single Arm Cable Lateral Raise" },
-      { id: "r_cyraise", name: "Cable Y-Raise", group: "spalle", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "6 kg", impact: "Schiena OK", primary: ["Deltoide Lat./Post.", "Trapezio"], secondary: [], priZones: ["delts_b", "traps"], secZones: [], alts: "Alzate laterali manubri", query: "Cable Y Raise shoulder" },
+      // EXTRA PETTO
+      { id: "r_decpress", name: "Decline Chest Press (Plate Loaded)", group: "petto", slot: "push_h", style: "plate", brand: "Hammer / Panatta", sets: 3, reps: "12-15", rest: 60, defaultWeight: "30 kg", impact: "Schiena OK", primary: ["Pettorale Basso"], secondary: ["Tricipiti", "Deltoide Ant."], priZones: ["chest"], secZones: ["triceps", "delts_f"], alts: "Chest Dip Machine", query: "Decline Chest Press machine" },
+      { id: "r_ccfly", name: "Cable Crossover (Dual Pulley)", group: "petto", slot: "fly", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "15 kg/lato", impact: "Schiena OK", primary: ["Pettorali"], secondary: ["Deltoide Ant.", "Core"], priZones: ["chest"], secZones: ["delts_f", "abs"], alts: "Pec Deck", query: "Cable Crossover chest fly" },
+      { id: "r_lthfly", name: "Low-to-High Cable Fly", group: "petto", slot: "fly", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "10 kg/lato", impact: "Schiena OK", primary: ["Pettorale Alto"], secondary: ["Deltoide Ant."], priZones: ["chest"], secZones: ["delts_f"], alts: "Incline Press", query: "Low to High Cable Fly" },
+      { id: "r_cdip", name: "Chest Dip Machine", group: "petto", slot: "push_h", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "30 kg", impact: "Schiena OK", primary: ["Pettorale Basso"], secondary: ["Tricipiti"], priZones: ["chest"], secZones: ["triceps"], alts: "Decline Chest Press", query: "Chest Dip machine" },
 
-      // BRACCIA
-      { id: "r_preach", name: "Preacher / Scott Curl Machine", group: "braccia", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Spider Curl, Curl ai cavi", query: "Preacher Curl machine" },
-      { id: "r_spider", name: "Spider Curl Machine / Panca", group: "braccia", style: "plate", brand: "Specialist", sets: 3, reps: "12-15", rest: 45, defaultWeight: "10 kg/lato", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Preacher Curl Machine", query: "Spider Curl machine" },
-      { id: "r_bayes", name: "Bayesian Cable Curl", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "12-15/lato", rest: 45, defaultWeight: "10 kg", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Curl manubri su inclinata", query: "Bayesian Cable Curl" },
-      { id: "r_hcable", name: "Hammer Curl ai cavi (Corda)", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Bicipiti", "Avambracci"], secondary: [], priZones: ["biceps", "forearms"], secZones: [], alts: "Hammer Curl manubri", query: "Rope Hammer Curl cable" },
-      { id: "r_tdip", name: "Triceps Dip Machine", group: "braccia", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "27 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: ["Pettorale", "Deltoide Ant."], priZones: ["triceps"], secZones: ["chest", "delts_f"], alts: "Pushdown ai cavi", query: "Triceps Dip machine" },
-      { id: "r_stext", name: "Seated Triceps Extension Machine", group: "braccia", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "22 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Overhead Cable Extension", query: "Seated Triceps Extension machine" },
-      { id: "r_ohcab", name: "Overhead Cable Triceps Ext.", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Seated Triceps Extension", query: "Overhead Cable Triceps Extension" },
-      { id: "r_pushd", name: "Triceps Pushdown (Corda/Barra)", group: "braccia", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "20 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Triceps Dip Machine", query: "Triceps Cable Pushdown" },
+      // EXTRA SPALLE
+      { id: "r_rpec", name: "Rear Delt / Reverse Pec Deck", group: "spalle", slot: "delt_post", style: "machine", brand: "Matrix / Panatta", sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Deltoide Posteriore"], secondary: ["Trapezio", "Romboidi"], priZones: ["delts_b"], secZones: ["traps"], alts: "Face Pull ai cavi", query: "Reverse Pec Deck Rear Delt machine" },
+      { id: "r_face", name: "Face Pull ai cavi (Corda)", group: "spalle", slot: "delt_post", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Deltoide Posteriore", "Trapezio"], secondary: ["Bicipiti"], priZones: ["delts_b", "traps"], secZones: ["biceps"], alts: "Reverse Pec Deck", query: "Cable Face Pull exercise" },
+      { id: "r_clat", name: "Cable Lateral Raise (Singolo)", group: "spalle", slot: "delt_lat", style: "cable", brand: "Cavi", sets: 3, reps: "15/lato", rest: 45, defaultWeight: "7 kg", impact: "Schiena OK", primary: ["Deltoide Laterale"], secondary: ["Trapezio"], priZones: ["delts_f", "delts_b"], secZones: ["traps"], alts: "Lateral Raise Machine", query: "Single Arm Cable Lateral Raise" },
+      { id: "r_cyraise", name: "Cable Y-Raise", group: "spalle", slot: "delt_lat", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "6 kg", impact: "Schiena OK", primary: ["Deltoide Lat./Post.", "Trapezio"], secondary: [], priZones: ["delts_b", "traps"], secZones: [], alts: "Alzate laterali manubri", query: "Cable Y Raise shoulder" },
 
-      // CORE
-      { id: "r_tabs", name: "Total Abdominal Machine", group: "core", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "15", rest: 45, defaultWeight: "25 kg", impact: "Schiena OK", primary: ["Retto Addominale"], secondary: ["Obliqui"], priZones: ["abs"], secZones: ["obliques"], alts: "Ab Coaster, Crunch ai cavi", query: "Total Abdominal machine" },
-      { id: "r_abcoast", name: "Ab Coaster Machine", group: "core", style: "machine", brand: "Specialist", sets: 3, reps: "15", rest: 45, defaultWeight: "Corpo libero", impact: "Schiena OK", primary: ["Retto Addominale"], secondary: ["Obliqui"], priZones: ["abs"], secZones: ["obliques"], alts: "Total Abdominal", query: "Ab Coaster machine" },
-      { id: "r_rot", name: "Rotary Torso Machine", group: "core", style: "machine", brand: "Matrix / Technogym", sets: 3, reps: "15/lato", rest: 45, defaultWeight: "20 kg", impact: "Tennis Core", primary: ["Obliqui"], secondary: ["Retto Addominale"], priZones: ["obliques"], secZones: ["abs"], alts: "Cable Woodchopper", query: "Rotary Torso machine" },
-      { id: "r_pallof", name: "Pallof Press ai cavi", group: "core", style: "cable", brand: "Cavi", sets: 3, reps: "12/lato", rest: 45, defaultWeight: "12 kg", impact: "Zero carico schiena", primary: ["Obliqui", "Core"], secondary: [], priZones: ["abs", "obliques"], secZones: [], alts: "Rotary Torso", query: "Cable Pallof Press" },
-      { id: "r_wood", name: "Cable Woodchopper", group: "core", style: "cable", brand: "Cavi", sets: 3, reps: "12-15/lato", rest: 45, defaultWeight: "12 kg", impact: "Tennis Core", primary: ["Obliqui"], secondary: ["Deltoidi", "Core"], priZones: ["obliques", "abs"], secZones: ["delts_f"], alts: "Rotary Torso", query: "Cable Woodchopper" }
+      // EXTRA BRACCIA
+      { id: "r_spider", name: "Spider Curl Machine / Panca", group: "braccia", slot: "arms_bi", style: "plate", brand: "Specialist", sets: 3, reps: "12-15", rest: 45, defaultWeight: "10 kg/lato", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Preacher Curl Machine", query: "Spider Curl machine" },
+      { id: "r_bayes", name: "Bayesian Cable Curl", group: "braccia", slot: "arms_bi", style: "cable", brand: "Cavi", sets: 3, reps: "12-15/lato", rest: 45, defaultWeight: "10 kg", impact: "Schiena OK", primary: ["Bicipiti"], secondary: ["Avambracci"], priZones: ["biceps"], secZones: ["forearms"], alts: "Curl manubri su inclinata", query: "Bayesian Cable Curl" },
+      { id: "r_hcable", name: "Hammer Curl ai cavi (Corda)", group: "braccia", slot: "arms_bi", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Bicipiti", "Avambracci"], secondary: [], priZones: ["biceps", "forearms"], secZones: [], alts: "Hammer Curl manubri", query: "Rope Hammer Curl cable" },
+      { id: "r_stext", name: "Seated Triceps Extension Machine", group: "braccia", slot: "arms_tri", style: "machine", brand: "Panatta / Matrix", sets: 3, reps: "12-15", rest: 45, defaultWeight: "22 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Overhead Cable Extension", query: "Seated Triceps Extension machine" },
+      { id: "r_ohcab", name: "Overhead Cable Triceps Ext.", group: "braccia", slot: "arms_tri", style: "cable", brand: "Cavi", sets: 3, reps: "12-15", rest: 45, defaultWeight: "18 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Seated Triceps Extension", query: "Overhead Cable Triceps Extension" },
+      { id: "r_pushd", name: "Triceps Pushdown (Corda/Barra)", group: "braccia", slot: "arms_tri", style: "cable", brand: "Cavi", sets: 3, reps: "15", rest: 45, defaultWeight: "20 kg", impact: "Schiena OK", primary: ["Tricipiti"], secondary: [], priZones: ["triceps"], secZones: [], alts: "Triceps Dip Machine", query: "Triceps Cable Pushdown" },
+
+      // EXTRA CORE
+      { id: "r_abcoast", name: "Ab Coaster Machine", group: "core", slot: "core", style: "machine", brand: "Specialist", sets: 3, reps: "15", rest: 45, defaultWeight: "Corpo libero", impact: "Schiena OK", primary: ["Retto Addominale"], secondary: ["Obliqui"], priZones: ["abs"], secZones: ["obliques"], alts: "Total Abdominal", query: "Ab Coaster machine" },
+      { id: "r_rot", name: "Rotary Torso Machine", group: "core", slot: "core", style: "machine", brand: "Matrix / Technogym", sets: 3, reps: "15/lato", rest: 45, defaultWeight: "20 kg", impact: "Tennis Core", primary: ["Obliqui"], secondary: ["Retto Addominale"], priZones: ["obliques"], secZones: ["abs"], alts: "Cable Woodchopper", query: "Rotary Torso machine" },
+      { id: "r_pallof", name: "Pallof Press ai cavi", group: "core", slot: "core", style: "cable", brand: "Cavi", sets: 3, reps: "12/lato", rest: 45, defaultWeight: "12 kg", impact: "Zero carico schiena", primary: ["Obliqui", "Core"], secondary: [], priZones: ["abs", "obliques"], secZones: [], alts: "Rotary Torso", query: "Cable Pallof Press" },
+      { id: "r_wood", name: "Cable Woodchopper", group: "core", slot: "core", style: "cable", brand: "Cavi", sets: 3, reps: "12-15/lato", rest: 45, defaultWeight: "12 kg", impact: "Tennis Core", primary: ["Obliqui"], secondary: ["Deltoidi", "Core"], priZones: ["obliques", "abs"], secZones: ["delts_f"], alts: "Rotary Torso", query: "Cable Woodchopper" }
     ];
 
     const ALL_TABS = [
@@ -884,8 +913,10 @@
 
     // Random form state
     let rCfg = JSON.parse(localStorage.getItem("aw_rcfg") || JSON.stringify({
-      duration: 60, cardio: 10, focuses: ["full"], style: "all"
+      duration: 60, cardio: 10, focuses: ["full"], styles: ["all"], pickedMachines: []
     }));
+    if (!Array.isArray(rCfg.styles)) rCfg.styles = rCfg.style ? [rCfg.style] : ["all"];
+    if (!Array.isArray(rCfg.pickedMachines)) rCfg.pickedMachines = [];
 
     // Stopwatch
     let swSec = 0, swInt = null;
@@ -1078,28 +1109,120 @@
       }
       return a;
     }
-    function generateRandomWorkout() {
-      const workMins = Math.max(15, rCfg.duration - rCfg.cardio);
-      const numMachines = Math.max(3, Math.min(9, Math.round(workMins / 8)));
-      let pool = RANDOM_CATALOG.filter(e => rCfg.style === "all" || e.style === rCfg.style);
+    function toggleStyle(val) {
+      if (val === "all") rCfg.styles = ["all"];
+      else {
+        rCfg.styles = rCfg.styles.filter(s => s !== "all");
+        if (rCfg.styles.includes(val)) rCfg.styles = rCfg.styles.filter(s => s !== val);
+        else rCfg.styles.push(val);
+        if (!rCfg.styles.length) rCfg.styles = ["all"];
+      }
+      localStorage.setItem("aw_rcfg", JSON.stringify(rCfg));
+      render();
+    }
+    function togglePickedMachine(id) {
+      if (rCfg.pickedMachines.includes(id)) rCfg.pickedMachines = rCfg.pickedMachines.filter(x => x !== id);
+      else rCfg.pickedMachines.push(id);
+      localStorage.setItem("aw_rcfg", JSON.stringify(rCfg));
+      render();
+    }
+    function selectAllFilteredMachines() {
+      const pool = getFilteredCatalog();
+      rCfg.pickedMachines = pool.map(e => e.id);
+      localStorage.setItem("aw_rcfg", JSON.stringify(rCfg));
+      render();
+    }
+    function clearPickedMachines() {
+      rCfg.pickedMachines = [];
+      localStorage.setItem("aw_rcfg", JSON.stringify(rCfg));
+      render();
+    }
+    function getFilteredCatalog() {
+      let pool = RANDOM_CATALOG.filter(e => rCfg.styles.includes("all") || rCfg.styles.includes(e.style));
       if (!rCfg.focuses.includes("full")) {
         pool = pool.filter(e => rCfg.focuses.includes(e.group));
       }
-      if (pool.length < numMachines) {
-        pool = RANDOM_CATALOG.filter(e => rCfg.focuses.includes("full") || rCfg.focuses.includes(e.group));
-      }
+      return pool.length ? pool : RANDOM_CATALOG;
+    }
+    function generateRandomWorkout() {
+      const workMins = Math.max(15, rCfg.duration - rCfg.cardio);
+      const numMachines = Math.max(3, Math.min(9, Math.round(workMins / 8)));
+      const filtered = getFilteredCatalog();
+      const pool = rCfg.pickedMachines.length
+        ? filtered.filter(e => rCfg.pickedMachines.includes(e.id))
+        : filtered;
+      const workingPool = pool.length ? pool : filtered;
 
       let selected = [];
+      const usedSlots = new Set();
+
+      const pickFrom = (candidates) => {
+        const fresh = shuffle(candidates.filter(e => !selected.some(s => s.id === e.id)));
+        if (!fresh.length) return null;
+        const slotFresh = fresh.find(e => !usedSlots.has(e.slot));
+        const chosen = slotFresh || fresh[0];
+        selected.push(chosen);
+        usedSlots.add(chosen.slot);
+        return chosen;
+      };
+
       if (rCfg.focuses.includes("full")) {
-        const order = ["gambe", "petto", "dorso", "spalle", "braccia", "core", "gambe", "dorso", "petto"];
-        for (const g of order) {
+        const slotOrder = [
+          ["legs_push", "glutes"],
+          ["push_h", "push_inc"],
+          ["pull_h", "pull_v"],
+          ["push_v", "delt_lat"],
+          ["legs_pull", "glutes"],
+          ["arms_bi", "arms_tri"],
+          ["core"],
+          ["fly", "delt_post"],
+          ["calf"]
+        ];
+        for (const slots of slotOrder) {
           if (selected.length >= numMachines) break;
-          const candidates = shuffle(pool.filter(e => e.group === g && !selected.some(s => s.id === e.id)));
-          if (candidates.length) selected.push(candidates[0]);
+          const cand = workingPool.filter(e => slots.includes(e.slot));
+          pickFrom(cand.length ? cand : workingPool);
+        }
+      } else {
+        // Multi-group logical order: multi-joint / compound -> secondary angles -> isolation -> core
+        const groupSlots = {
+          gambe: ["legs_push", "legs_pull", "glutes", "legs_iso", "calf"],
+          petto: ["push_h", "push_inc", "fly"],
+          dorso: ["pull_h", "pull_v"],
+          spalle: ["push_v", "delt_lat", "delt_post"],
+          braccia: ["arms_bi", "arms_tri"],
+          core: ["core"]
+        };
+        const queue = [];
+        const maxRounds = 3;
+        for (let r = 0; r < maxRounds; r++) {
+          for (const g of rCfg.focuses) {
+            const slots = groupSlots[g] || [];
+            if (slots[r]) queue.push({ g, slot: slots[r] });
+          }
+        }
+        for (const item of queue) {
+          if (selected.length >= numMachines) break;
+          pickFrom(workingPool.filter(e => e.group === item.g && e.slot === item.slot));
+        }
+        for (const g of rCfg.focuses) {
+          if (selected.length >= numMachines) break;
+          pickFrom(workingPool.filter(e => e.group === g));
         }
       }
-      const leftovers = shuffle(pool.filter(e => !selected.some(s => s.id === e.id)));
-      while (selected.length < numMachines && leftovers.length) selected.push(leftovers.shift());
+
+      while (selected.length < numMachines) {
+        const added = pickFrom(workingPool);
+        if (!added) break;
+      }
+
+      // Sort logically: compound/lower/push-pull first, isolations & core at the end
+      const rankSlot = (s) => ({
+        legs_push: 1, glutes: 2, push_h: 3, pull_h: 4, push_inc: 5, pull_v: 6,
+        legs_pull: 7, push_v: 8, fly: 9, delt_lat: 10, delt_post: 11,
+        legs_iso: 12, arms_bi: 13, arms_tri: 14, calf: 15, core: 16
+      }[s] || 10);
+      selected.sort((a, b) => rankSlot(a.slot) - rankSlot(b.slot));
 
       const finalEx = [];
       if (rCfg.cardio > 0) {
@@ -1115,22 +1238,23 @@
         });
       }
       selected.forEach(ex => finalEx.push({
-        ...ex, rir: "RIR 1-2", tempo: "2-1-2",
+        ...ex, rir: "RIR 1-2", tempo: ex.slot === "legs_push" || ex.slot === "push_h" || ex.slot === "push_inc" ? "3-1-1" : "2-1-2",
         setup: "Regola sedile e cuscini sulla tua postura naturale.",
         exec: "Movimento fluido e controllato, 1 secondo di pausa in massima contrazione.",
         breath: "Espira nello sforzo, inspira nel ritorno.", avoid: "Non usare slancio o compensi lombari."
       }));
 
+      const focusLabel = rCfg.focuses.includes("full") ? "Full Body" : rCfg.focuses.map(f => f[0].toUpperCase() + f.slice(1)).join(" + ");
       randomCurrent = {
         date: new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
-        title: `Random ${rCfg.duration}' (${rCfg.focuses.includes("full") ? "Full Body" : rCfg.focuses.join("+")})`,
+        title: `Random ${rCfg.duration}' (${focusLabel})`,
         duration: `~${rCfg.duration} min`,
         exercises: finalEx
       };
       localStorage.setItem("aw_random_current", JSON.stringify(randomCurrent));
       randomHistory = [randomCurrent, ...randomHistory.filter(h => h.title !== randomCurrent.title || h.date !== randomCurrent.date)].slice(0, 3);
       localStorage.setItem("aw_random_history", JSON.stringify(randomHistory));
-      showToast("Scheda Random generata!");
+      showToast("Scheda Random logica generata!");
       render();
     }
     function loadRandomHistory(idx) {
@@ -1198,8 +1322,24 @@
       const imgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ex.query)}`;
       const vidUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.query + " esecuzione")}`;
 
+      const doneCount = Array.from({ length: ex.sets }).filter((_, i) => !!checks[`${ex.id}_${i}`]).length;
+      const isCompleted = doneCount === ex.sets && ex.sets > 0;
+      const isExpanded = !!window._expandedDone?.[ex.id];
+      if (isCompleted && !isExpanded) {
+        return `
+          <div class="done-summary" onclick="window._expandedDone=window._expandedDone||{};window._expandedDone['${ex.id}']=true;render();" title="Tocca per riaprire la scheda">
+            <div class="done-summary-left">
+              <span class="done-check">✓</span>
+              <span class="done-title">${ex.name}</span>
+            </div>
+            <span class="done-meta">${currentW} • ${ex.sets}/${ex.sets}</span>
+          </div>
+        `;
+      }
+
       return `
         <div class="card">
+          ${isCompleted ? `<div style="display:flex;justify-content:flex-end;margin-bottom:6px;"><button class="q-btn" onclick="delete window._expandedDone['${ex.id}'];render();">▾ Riduci a riga</button></div>` : "" }
           <div class="card-header">
             <div>
               <div class="ex-title">${ex.name}</div>
@@ -1372,9 +1512,23 @@
                 </div>
               </div>
               <div>
-                <span class="field-label">Stile macchinari</span>
+                <span class="field-label">Stile macchinari (anche più di uno)</span>
                 <div class="chip-group">
-                  ${styleOpts.map(([k, lbl]) => `<button class="chip ${rCfg.style === k ? "selected" : ""}" onclick="setRCfg('style', '${k}')">${lbl}</button>`).join("")}
+                  ${styleOpts.map(([k, lbl]) => `<button class="chip ${rCfg.styles.includes(k) ? "selected" : ""}" onclick="toggleStyle('${k}')">${lbl}</button>`).join("")}
+                </div>
+              </div>
+              <div>
+                <span class="field-label">Macchinari specifici (opzionale — se vuoto usa tutti i filtrati)</span>
+                <div class="picker-actions">
+                  <button class="q-btn" type="button" onclick="selectAllFilteredMachines()">Seleziona filtrati</button>
+                  <button class="q-btn" type="button" onclick="clearPickedMachines()">Tutti (auto)</button>
+                  <span class="badge">${rCfg.pickedMachines.length ? rCfg.pickedMachines.length + " scelti" : "Auto"}</span>
+                </div>
+                <div class="machine-picker">
+                  ${getFilteredCatalog().map(ex => {
+                    const picked = rCfg.pickedMachines.includes(ex.id);
+                    return `<label class="mp-item ${picked ? "picked" : ""}"><input type="checkbox" ${picked ? "checked" : ""} onchange="togglePickedMachine('${ex.id}')" /><span>${ex.name}</span></label>`;
+                  }).join("")}
                 </div>
               </div>
               <button class="btn-primary" onclick="generateRandomWorkout()">🎲 Genera / Rigenera Seduta Random (${RANDOM_CATALOG.length} esercizi)</button>
@@ -1401,6 +1555,34 @@
 
       content.innerHTML = day.exercises.map(renderExerciseCard).join("");
     }
+
+
+    // Swipe left/right to navigate tabs
+    (function() {
+      const zone = document.querySelector(".swipe-zone");
+      let sx = 0, sy = 0;
+      zone.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      zone.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          const idx = ALL_TABS.findIndex(t => t.id === activeTab);
+          if (dx < 0 && idx < ALL_TABS.length - 1) {
+            activeTab = ALL_TABS[idx + 1].id;
+          } else if (dx > 0 && idx > 0) {
+            activeTab = ALL_TABS[idx - 1].id;
+          } else return;
+          localStorage.setItem("aw_active_day", activeTab);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, { passive: true });
+    })();
 
     render();
   </script>
