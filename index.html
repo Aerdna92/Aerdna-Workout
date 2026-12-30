@@ -81,15 +81,32 @@
       font-size: 0.72rem; font-weight: 700;
       padding: 6px 10px; border-radius: 10px;
       background: var(--surface); border: 1px solid var(--border);
-      color: #cbd5e1; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      color: #94a3b8; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .q-btn .state-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #475569; flex-shrink: 0;
     }
     .q-btn.active {
-      border-color: var(--accent); color: var(--accent); background: var(--accent-glow);
+      border-color: var(--accent); color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-glow), rgba(59, 130, 246, 0.34));
+      box-shadow: 0 0 0 1px var(--accent), 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .q-btn.active .state-dot {
+      background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+    .q-btn.is-off {
+      opacity: 0.82; border-style: dashed;
+    }
+    .q-btn.is-blocked {
+      border-color: rgba(245, 158, 11, 0.55); color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
     }
 
     /* Tabs */
     .tabs {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
       margin-bottom: 14px; position: sticky; top: 6px; z-index: 20;
       background: rgba(7, 13, 25, 0.92); backdrop-filter: blur(10px);
       padding: 5px; border-radius: 15px; border: 1px solid var(--border);
@@ -575,6 +592,45 @@
       color: #fcd34d;
     }
 
+
+    /* v8: Dedicated Storico Tab */
+    .hist-stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .hist-stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 8px; text-align: center;
+    }
+    .hist-stat-val { font-size: 1.05rem; font-weight: 900; color: var(--accent); }
+    .hist-stat-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+    .hist-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .hist-card-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; cursor: pointer;
+    }
+    .hist-card-title { font-size: 0.88rem; font-weight: 800; color: #fff; }
+    .hist-card-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .hist-card-badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .hist-details {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: grid; gap: 6px;
+    }
+    .hist-ex-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #081020; border: 1px solid var(--border); border-radius: 9px;
+      padding: 7px 9px; font-size: 0.76rem;
+    }
+    .hist-ex-name { font-weight: 700; color: #e2e8f0; }
+    .hist-ex-val { color: #86efac; font-weight: 800; white-space: nowrap; font-size: 0.74rem; }
+    .hist-actions-row {
+      display: flex; gap: 6px; margin-top: 8px; justify-content: flex-end; flex-wrap: wrap;
+    }
+    .hist-filter-row {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: #0f172a; border: 1px solid var(--accent); color: #fff;
@@ -608,12 +664,12 @@
       </div>
     </header>
 
-    <div class="quick-bar">
-      <button class="q-btn" id="btn-compact" onclick="toggleCompact()">📱 Compatta</button>
-      <button class="q-btn" id="btn-wakelock" onclick="toggleWakeLock()">☀️ Schermo attivo</button>
-      <button class="q-btn" id="btn-notif" onclick="requestNotifPermission()">🔔 Notifiche Watch</button>
-      <button class="q-btn" id="btn-autotimer" onclick="toggleAutoTimer()">⏲ Timer auto</button>
-      <button class="q-btn" id="btn-audiotone" onclick="toggleAudioTone()">🔊 Beep 45/60</button>
+    <div class="quick-bar" role="group" aria-label="Impostazioni rapide seduta">
+      <button type="button" class="q-btn" id="btn-compact" aria-pressed="false" onclick="toggleCompact()"><span class="state-dot"></span><span class="q-label">📱 Compatta: OFF</span></button>
+      <button type="button" class="q-btn" id="btn-wakelock" aria-pressed="false" onclick="toggleWakeLock()"><span class="state-dot"></span><span class="q-label">☀️ Schermo attivo: OFF</span></button>
+      <button type="button" class="q-btn" id="btn-notif" aria-pressed="false" onclick="requestNotifPermission()"><span class="state-dot"></span><span class="q-label">🔔 Notifiche: OFF</span></button>
+      <button type="button" class="q-btn" id="btn-autotimer" aria-pressed="true" onclick="toggleAutoTimer()"><span class="state-dot"></span><span class="q-label">⏲ Timer auto: ON</span></button>
+      <button type="button" class="q-btn" id="btn-audiotone" aria-pressed="true" onclick="toggleAudioTone()"><span class="state-dot"></span><span class="q-label">🔊 Beep 45/60: ON</span></button>
     </div>
 
     <nav class="tabs" id="tabs"></nav>
@@ -1103,6 +1159,7 @@
     const ALL_TABS = [
       ...DATA.map(d => ({ id: d.id, label: d.label, accent: d.accent, glow: d.glow })),
       { id: "random", label: "Random", accent: "#ef4444", glow: "rgba(239,68,68,0.28)" },
+      { id: "storico", label: "Storico", accent: "#22c55e", glow: "rgba(34,197,94,0.28)" },
       { id: "info", label: "Info", accent: "#38bdf8", glow: "rgba(56,189,248,0.28)" }
     ];
 
@@ -1123,7 +1180,11 @@
 
     function toggleSwapPanel(id) {
       openSwapId = (openSwapId === id) ? null : id;
-      render();
+      syncQuickBar();
+    if (wakeLockWanted && "wakeLock" in navigator) {
+      requestWakeLockInternal(true);
+    }
+    render();
     }
     function applySwap(origId, altCatalogId) {
       if (altCatalogId === null) {
@@ -1317,48 +1378,145 @@
       document.getElementById("sw-display").textContent = "00:00";
     }
 
-    // Wake Lock
+    // Wake Lock + auto re-acquire on visibilitychange
     let wakeLock = null;
-    async function toggleWakeLock() {
-      const btn = document.getElementById("btn-wakelock");
-      if (!("wakeLock" in navigator)) { showToast("Wake Lock non supportato da questo browser"); return; }
+    let wakeLockWanted = localStorage.getItem("aw_wakelock") === "1";
+    async function requestWakeLockInternal(silent) {
+      if (!("wakeLock" in navigator)) {
+        if (!silent) showToast("Wake Lock non supportato da questo browser");
+        return false;
+      }
       try {
-        if (wakeLock) {
-          await wakeLock.release(); wakeLock = null;
-          btn.classList.remove("active");
-          showToast("Schermo attivo disattivato");
-        } else {
-          wakeLock = await navigator.wakeLock.request("screen");
-          btn.classList.add("active");
-          showToast("Schermo sempre attivo durante la seduta");
-        }
-      } catch(e) { showToast("Impossibile attivare Wake Lock"); }
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => {
+          wakeLock = null;
+          syncQuickBar();
+        });
+        syncQuickBar();
+        if (!silent) showToast("Schermo sempre attivo durante la seduta");
+        return true;
+      } catch (e) {
+        wakeLock = null;
+        syncQuickBar();
+        if (!silent) showToast("Impossibile attivare Wake Lock");
+        return false;
+      }
     }
+    async function toggleWakeLock() {
+      if (!("wakeLock" in navigator)) {
+        showToast("Wake Lock non supportato da questo browser");
+        syncQuickBar();
+        return;
+      }
+      if (wakeLock || wakeLockWanted) {
+        wakeLockWanted = false;
+        localStorage.setItem("aw_wakelock", "0");
+        if (wakeLock) {
+          try { await wakeLock.release(); } catch (e) {}
+          wakeLock = null;
+        }
+        syncQuickBar();
+        showToast("Schermo attivo disattivato");
+      } else {
+        wakeLockWanted = true;
+        localStorage.setItem("aw_wakelock", "1");
+        await requestWakeLockInternal(false);
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && wakeLockWanted && !wakeLock) {
+        requestWakeLockInternal(true);
+      }
+    });
 
-    // Notifications (Watch ping)
+    // Notifications (Watch ping) — supports requesting & toggling mute state
+    let notifMuted = localStorage.getItem("aw_notif_muted") === "1";
     function requestNotifPermission() {
-      if (!("Notification" in window)) { showToast("Notifiche non supportate"); return; }
+      if (!("Notification" in window)) {
+        showToast("Notifiche non supportate");
+        syncQuickBar();
+        return;
+      }
+      if (Notification.permission === "granted") {
+        notifMuted = !notifMuted;
+        localStorage.setItem("aw_notif_muted", notifMuted ? "1" : "0");
+        syncQuickBar();
+        showToast(notifMuted ? "Notifiche Watch in pausa" : "Notifiche Watch attive");
+        return;
+      }
+      if (Notification.permission === "denied") {
+        showToast("Notifiche bloccate dal browser: sbloccale nelle impostazioni sito");
+        syncQuickBar();
+        return;
+      }
       Notification.requestPermission().then(p => {
-        if (p === "granted") {
-          document.getElementById("btn-notif").classList.add("active");
-          showToast("Notifiche recupero attive (anche per lo smartwatch)");
-        } else showToast("Permesso notifiche negato");
+        notifMuted = false;
+        localStorage.setItem("aw_notif_muted", "0");
+        syncQuickBar();
+        if (p === "granted") showToast("Notifiche recupero attive (anche per lo smartwatch)");
+        else showToast("Permesso notifiche negato");
       });
     }
 
     function toggleCompact() {
       compactMode = !compactMode;
       localStorage.setItem("aw_compact", compactMode ? "1" : "0");
+      syncQuickBar();
+      showToast(compactMode ? "Modalità compatta attiva" : "Modalità estesa attiva");
+    }
+
+    function setBtnState(id, { active, blocked, text, title }) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.classList.toggle("active", !!active);
+      btn.classList.toggle("is-off", !active && !blocked);
+      btn.classList.toggle("is-blocked", !!blocked);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      if (title) btn.title = title;
+      const lbl = btn.querySelector(".q-label");
+      if (lbl) lbl.textContent = text;
+    }
+
+    function syncQuickBar() {
       document.body.classList.toggle("compact-mode", compactMode);
-      document.getElementById("btn-compact").classList.toggle("active", compactMode);
-      const _at = document.getElementById("btn-autotimer");
-      if (_at) _at.classList.toggle("active", autoTimer);
-      const _au = document.getElementById("btn-audiotone");
-      if (_au) _au.classList.toggle("active", audioDistinct);
-      const atBtn = document.getElementById("btn-autotimer");
-      if (atBtn) atBtn.classList.toggle("active", autoTimer);
-      const auBtn = document.getElementById("btn-audiotone");
-      if (auBtn) auBtn.classList.toggle("active", audioDistinct);
+      setBtnState("btn-compact", {
+        active: compactMode,
+        text: compactMode ? "📱 Compatta: ON" : "📱 Compatta: OFF",
+        title: "Riduce mappe e dettagli per scorrere più veloce"
+      });
+
+      const wlSupported = "wakeLock" in navigator;
+      const wlOn = !!wakeLock;
+      setBtnState("btn-wakelock", {
+        active: wlOn,
+        blocked: !wlSupported || (wakeLockWanted && !wlOn),
+        text: !wlSupported ? "☀️ Schermo: N/D" : (wlOn ? "☀️ Schermo attivo: ON" : (wakeLockWanted ? "☀️ Schermo: in attesa" : "☀️ Schermo attivo: OFF")),
+        title: "Mantiene acceso lo schermo durante l'allenamento"
+      });
+
+      const notifSupported = "Notification" in window;
+      const perm = notifSupported ? Notification.permission : "unsupported";
+      const notifOn = perm === "granted" && !notifMuted;
+      setBtnState("btn-notif", {
+        active: notifOn,
+        blocked: perm === "denied" || perm === "unsupported",
+        text: perm === "unsupported" ? "🔔 Notifiche: N/D"
+            : perm === "denied" ? "🔔 Notifiche: BLOCCATE"
+            : (notifOn ? "🔔 Notifiche: ON" : (perm === "granted" ? "🔔 Notifiche: PAUSA" : "🔔 Notifiche: OFF")),
+        title: "Invia avviso a fine recupero (anche su smartwatch)"
+      });
+
+      setBtnState("btn-autotimer", {
+        active: autoTimer,
+        text: autoTimer ? "⏲ Timer auto: ON" : "⏲ Timer auto: OFF",
+        title: "Avvia automaticamente il recupero quando spunti una serie"
+      });
+
+      setBtnState("btn-audiotone", {
+        active: audioDistinct,
+        text: audioDistinct ? "🔊 Beep 45/60: ON" : "🔊 Beep 45/60: SINGOLO",
+        title: "Distingue acusticamente recupero 45s e 60s"
+      });
     }
 
     // Rest Timer
@@ -1367,7 +1525,7 @@
     function toggleAudioTone() {
       audioDistinct = !audioDistinct;
       localStorage.setItem("aw_audiodistinct", audioDistinct ? "1" : "0");
-      render();
+      syncQuickBar();
       showToast(audioDistinct ? "Beep distinti 45s (acuto) / 60s (doppio grave)" : "Beep standard singolo");
     }
     function playTone(ctx, freq, startOffset, dur, vol) {
@@ -1401,7 +1559,7 @@
       document.body.classList.remove("flash-alert");
       void document.body.offsetWidth;
       document.body.classList.add("flash-alert");
-      if ("Notification" in window && Notification.permission === "granted") {
+      if ("Notification" in window && Notification.permission === "granted" && !notifMuted) {
         try {
           new Notification("AerdnaWorkout — Recupero finito!", {
             body: "Torna sotto il macchinario per la prossima serie.",
@@ -1478,7 +1636,7 @@
     function toggleAutoTimer() {
       autoTimer = !autoTimer;
       localStorage.setItem("aw_autotimer", autoTimer ? "1" : "0");
-      render();
+      syncQuickBar();
       showToast(autoTimer ? "Timer automatico attivo" : "Timer automatico disattivato");
     }
 
@@ -1518,6 +1676,44 @@
       localStorage.setItem("aw_session_logs", JSON.stringify(sessionLogs));
       showToast("Seduta salvata nello storico!");
       render();
+    }
+
+
+    let openHistIdx = null;
+    let histFilter = "all";
+    function toggleHistItem(idx) {
+      openHistIdx = (openHistIdx === idx) ? null : idx;
+      render();
+    }
+    function setHistFilter(f) {
+      histFilter = f;
+      openHistIdx = null;
+      render();
+    }
+    function deleteSessionLog(idx) {
+      if (!confirm("Eliminare questa seduta dallo storico?")) return;
+      sessionLogs.splice(idx, 1);
+      localStorage.setItem("aw_session_logs", JSON.stringify(sessionLogs));
+      openHistIdx = null;
+      showToast("Seduta eliminata");
+      render();
+    }
+    function clearAllSessionLogs() {
+      if (!confirm("Cancellare tutto lo storico delle sedute salvate?")) return;
+      sessionLogs = [];
+      localStorage.setItem("aw_session_logs", JSON.stringify(sessionLogs));
+      openHistIdx = null;
+      showToast("Storico svuotato");
+      render();
+    }
+    function calcSessionVolume(s) {
+      let vol = 0;
+      (s.items || []).forEach(it => {
+        const w = extractNum(it.weight) || 0;
+        const r = extractNum(it.reps) || 12;
+        vol += w * r * (it.sets || 3);
+      });
+      return Math.round(vol);
     }
 
     function exportLogsCSV() {
@@ -1754,7 +1950,7 @@
 
     // Export / Import Backup
     function exportBackup() {
-      const data = { weights, prs, notes, checks, exportedAt: new Date().toISOString() };
+      const data = { weights, prs, notes, checks, sessionLogs, exportedAt: new Date().toISOString() };
       const str = JSON.stringify(data);
       const box = document.getElementById("backup-io");
       if (box) box.value = str;
@@ -1775,6 +1971,7 @@
         if (d.prs) { prs = d.prs; localStorage.setItem("aw_prs", JSON.stringify(prs)); }
         if (d.notes) { notes = d.notes; localStorage.setItem("aw_notes", JSON.stringify(notes)); }
         if (d.checks) { checks = d.checks; localStorage.setItem("aw_checks", JSON.stringify(checks)); }
+        if (Array.isArray(d.sessionLogs)) { sessionLogs = d.sessionLogs; localStorage.setItem("aw_session_logs", JSON.stringify(sessionLogs)); }
         showToast("Backup ripristinato con successo!");
         render();
       } catch(e) { showToast("Formato backup non valido"); }
@@ -2131,11 +2328,7 @@
     }
 
     function render() {
-      document.body.classList.toggle("compact-mode", compactMode);
-      document.getElementById("btn-compact").classList.toggle("active", compactMode);
-      if ("Notification" in window && Notification.permission === "granted") {
-        document.getElementById("btn-notif").classList.add("active");
-      }
+      syncQuickBar();
 
       document.getElementById("tabs").innerHTML = ALL_TABS.map(t => `
         <button class="tab ${t.id === activeTab ? "active" : ""}" onclick="activeTab='${t.id}';localStorage.setItem('aw_active_day','${t.id}');render();">${t.label}</button>
@@ -2147,6 +2340,98 @@
       const content = document.getElementById("content");
       const progWrap = document.getElementById("progress-container");
       const durPill = document.getElementById("duration-pill");
+
+      if (activeTab === "storico") {
+        progWrap.style.display = "none";
+        durPill.textContent = sessionLogs.length + " sedute";
+        const totalVol = sessionLogs.reduce((acc, s) => acc + calcSessionVolume(s), 0);
+        const totalEx = sessionLogs.reduce((acc, s) => acc + ((s.items || []).length), 0);
+        const volLabel = totalVol >= 1000 ? (totalVol / 1000).toFixed(1) + "t" : totalVol + " kg";
+
+        const filteredLogs = sessionLogs.map((s, origIdx) => ({ s, origIdx })).filter(({ s }) => {
+          if (histFilter === "all") return true;
+          const d = (s.day || "").toLowerCase();
+          if (histFilter === "lun") return d.includes("luned");
+          if (histFilter === "mer") return d.includes("mercoled");
+          if (histFilter === "gio") return d.includes("gioved");
+          if (histFilter === "ven") return d.includes("venerd");
+          if (histFilter === "random") return d.includes("random");
+          return true;
+        });
+
+        const filterChips = [
+          ["all", "Tutte"], ["lun", "Lun"], ["mer", "Mer"], ["gio", "Gio"], ["ven", "Ven"], ["random", "Random"]
+        ];
+
+        content.innerHTML = `
+          <div class="hist-stats-grid">
+            <div class="hist-stat-card">
+              <div class="hist-stat-val">${sessionLogs.length}</div>
+              <div class="hist-stat-lbl">Sedute</div>
+            </div>
+            <div class="hist-stat-card">
+              <div class="hist-stat-val">${volLabel}</div>
+              <div class="hist-stat-lbl">Volume tot.</div>
+            </div>
+            <div class="hist-stat-card">
+              <div class="hist-stat-val">${totalEx}</div>
+              <div class="hist-stat-lbl">Esercizi log.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <strong style="font-size:0.9rem; color:var(--accent);">Andamento Volume</strong>
+              <button class="q-btn" onclick="exportLogsCSV()">📊 Esporta CSV</button>
+            </div>
+            ${sessionLogs.length ? buildHistoryChartHTML() : `<p style="font-size:0.8rem; color:var(--muted);">Nessuna seduta salvata. Completa una scheda e premi <strong>💾 Salva seduta</strong> per popolare lo storico e il grafico.</p>`}
+          </div>
+
+          ${sessionLogs.length ? `
+            <div class="hist-filter-row">
+              ${filterChips.map(([k, lbl]) => `<button type="button" class="chip ${histFilter === k ? "selected" : ""}" onclick="setHistFilter('${k}')">${lbl}</button>`).join("")}
+            </div>
+          ` : ""}
+
+          ${filteredLogs.length ? filteredLogs.map(({ s, origIdx }) => {
+            const vol = calcSessionVolume(s);
+            const volTxt = vol >= 1000 ? (vol / 1000).toFixed(1) + "t" : vol + " kg";
+            const isOpen = openHistIdx === origIdx;
+            return `
+              <div class="hist-card">
+                <div class="hist-card-top" onclick="toggleHistItem(${origIdx})">
+                  <div>
+                    <div class="hist-card-title">${s.day}</div>
+                    <div class="hist-card-meta">${s.date} • Durata ${s.duration || "00:00"} • ${(s.items || []).length} esercizi</div>
+                  </div>
+                  <div class="hist-card-badges">
+                    <span class="badge ok">${volTxt}</span>
+                    <span class="badge">${isOpen ? "▴" : "▾"}</span>
+                  </div>
+                </div>
+                ${isOpen ? `
+                  <div class="hist-details">
+                    ${(s.items || []).map(it => `
+                      <div class="hist-ex-row">
+                        <span class="hist-ex-name">${it.name}</span>
+                        <span class="hist-ex-val">${it.sets}×${it.reps} — ${it.weight}</span>
+                      </div>
+                    `).join("")}
+                    <div class="hist-actions-row">
+                      <button type="button" class="q-btn" style="color:#fda4af; border-color:rgba(244,63,94,0.4);" onclick="deleteSessionLog(${origIdx})">🗑 Elimina seduta</button>
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("") : (sessionLogs.length ? `<div class="card" style="text-align:center; font-size:0.82rem; color:var(--muted);">Nessuna seduta per questo filtro.</div>` : "")}
+
+          ${sessionLogs.length ? `
+            <button type="button" class="btn-danger" onclick="clearAllSessionLogs()">🗑 Svuota tutto lo storico</button>
+          ` : ""}
+        `;
+        return;
+      }
 
       if (activeTab === "info") {
         progWrap.style.display = "none";
